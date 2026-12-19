@@ -24,3 +24,4 @@ Replace placeholder founder details, contact details, product specifications, pu
 
 ## Stack
 Next.js App Router with static export, React, TypeScript, GSAP, Three.js, React Three Fiber, and Tailwind CSS.
+ 
