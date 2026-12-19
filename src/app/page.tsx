@@ -30,8 +30,8 @@ export default function Home() {
               ))}
             </p>
             <p className="lede">
-              Siliqon Semiconductors develops silicon IP for LLM acceleration, RISC-V processing, posit computing and
-              post-quantum cryptography, enabling SoCs that are faster, more efficient and secure by design.
+              Siliqon Semiconductors develops licensable IP cores for LLM acceleration, RISC-V processing, posit computing
+              and post-quantum cryptography, enabling faster, more efficient SoCs that are secure by design.
             </p>
             <div className="hero-actions">
               <Link href="/products/" className="btn btn-primary">Explore IP portfolio</Link>

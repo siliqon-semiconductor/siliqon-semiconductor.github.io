@@ -132,7 +132,7 @@ export function PqcArt({ className = "" }: { className?: string }) {
   const hit = P(s0 - 0.25, -0.6, h1 - 0.5);
   const atom = { x: 96, y: 86 };
   return (
-    <svg viewBox="0 20 640 400" className={`art ${className}`} role="img" aria-label="Illustration of quantum-safe communication: two chips exchange encrypted data through a lattice shield that deflects a quantum attack.">
+    <svg viewBox="0 20 640 400" className={`art ${className}`} role="img" aria-label="Illustration of secure communication: two chips exchange encrypted data through a lattice shield that deflects a quantum attack.">
       <defs>
         <radialGradient id="pqc-glow"><stop offset="0" className="art-glow-0" /><stop offset="1" className="art-glow-1" /></radialGradient>
       </defs>

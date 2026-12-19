@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Talk to Siliqon Semiconductors about licensing IP, partnerships or custom silicon.",
+  description: "Contact Siliqon Semiconductors regarding IP licensing, partnerships or custom ASIC development.",
 };
 
 export default function ContactPage() {

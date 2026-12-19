@@ -8,7 +8,7 @@ export const site = {
   shortName: "Siliqon",
   url: "https://siliqon-semiconductor.github.io",
   description:
-    "Siliqon Semiconductors builds semiconductor IP for AI acceleration, RISC-V processing, posit computing and post-quantum security.",
+    "Siliqon Semiconductors develops licensable IP cores for AI acceleration, RISC-V processing, posit computing and post-quantum security.",
   /** Leave empty to hide. When set, the contact form opens a pre-filled email to this address. */
   email: "",
   /** Leave empty to hide. Full URL, e.g. https://www.linkedin.com/company/... */

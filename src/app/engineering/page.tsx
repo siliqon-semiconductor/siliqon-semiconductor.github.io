@@ -3,7 +3,7 @@ import { Cta, PageHead, Steps } from "@/components/Blocks";
 
 export const metadata: Metadata = {
   title: "Engineering",
-  description: "How Siliqon takes semiconductor IP from specification to silicon.",
+  description: "The Siliqon IP development flow, from architecture and RTL design to verification and SoC integration.",
 };
 
 const principles = [

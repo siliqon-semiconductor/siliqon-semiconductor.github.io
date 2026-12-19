@@ -13,7 +13,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Siliqon Semiconductors — Engineering tomorrow’s silicon",
+    default: "Siliqon Semiconductors — IP for AI, RISC-V, Posit and Post-Quantum Computing",
     template: "%s — Siliqon Semiconductors",
   },
   description: site.description,
