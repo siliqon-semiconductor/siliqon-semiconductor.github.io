@@ -1,27 +1,39 @@
-# Silliqon Semiconductors website
+# Siliqon Semiconductors — website
 
-Static-export Next.js website configured for GitHub Pages at **https://siliqon-semiconductors.github.io**. The repository itself must be named exactly `siliqon-semiconductors.github.io` and belong to the GitHub account or organisation `siliqon-semiconductors`.
+Static Next.js site, deployed to GitHub Pages at **https://siliqon-semiconductor.github.io** by the workflow in `.github/workflows/nextjs.yml` on every push to `main`.
 
-## Publish on GitHub Pages
-1. Create the repository `siliqon-semiconductors.github.io` under the `siliqon-semiconductors` GitHub account or organisation.
-2. Extract this ZIP and upload the *contents* of the `silliqon/` folder to the repository root. `package.json` must sit at the root.
-3. In the repository, open **Settings → Pages**. Set **Build and deployment → Source** to **GitHub Actions**.
-4. Push or merge the files into the `main` branch. The included workflow builds the static site and deploys it to GitHub Pages.
-5. Open the repository's **Actions** tab and wait for the `Deploy to GitHub Pages` workflow to complete.
+## Editing content
 
-Subsequent pushes to `main` publish automatically. No Vercel account or custom-domain DNS configuration is needed for this GitHub Pages URL. GitHub account permissions and the initial repository creation remain manual steps.
+Almost everything lives in **`src/data/site.ts`**:
+
+| What | Where |
+| --- | --- |
+| Contact email (turns on the enquiry form) | `site.email` |
+| LinkedIn link (footer + contact page) | `site.linkedin` |
+| Products, their copy and applications | `products` |
+| Home page "Four limits" | `limits` |
+| Engineering process steps | `steps` |
+| Founders | `founders` |
+
+Email and LinkedIn are empty on purpose; anything left empty is simply hidden.
+
+Public copy is deliberately broad. Specifications, architecture and evaluation details are offered "under NDA" via the contact page.
+
+## Design system
+
+- **Type:** Play (display and text) with Share Tech Mono for small technical marks, self-hosted via `@fontsource`. A fluid type scale (`--step--1` … `--step-5`) adapts from phones to large desktops.
+- **Colour:** OKLCH tokens in `src/app/globals.css`, defined once with `light-dark()` so light and dark themes stay in sync. All text pairs meet WCAG AA (4.5:1) in both themes.
+- **Geometry:** every angle is 30°, taken from the isometric hexagon in the logo: chamfered buttons, the section slash, the lattice backgrounds and the isometric die in the hero.
+- **Logo:** `src/components/brand/` holds a vector trace of the official artwork. Ink uses `currentColor` and the blue uses `--logo-accent`, so the logo adapts to either theme.
+- **Theme:** follows the visitor's system setting until they use the toggle; the choice is remembered.
+- **Motion:** the hero die is the only ambient animation (it pauses off-screen and in background tabs). Product diagrams animate on hover. Everything respects `prefers-reduced-motion`.
 
 ## Run locally
-Requires Node.js 20.9+.
+
+Requires Node.js 20.9+ (22 recommended).
+
 ```bash
-npm install
-npm run dev
+npm ci
+npm run dev        # http://localhost:3000
+npm run build      # static site written to out/
 ```
-For a production static build: `npm run build`. Next.js writes the deployable site to `out/`.
-
-## Before public launch
-Replace placeholder founder details, contact details, product specifications, publications, patents, and company copy with verified information. The contact form currently opens the visitor's email application; connect a form backend for direct website delivery. Replace the geometric logo placeholder with the approved final Silliqon vector logo if required.
-
-## Stack
-Next.js App Router with static export, React, TypeScript, GSAP, Three.js, React Three Fiber, and Tailwind CSS.
- 

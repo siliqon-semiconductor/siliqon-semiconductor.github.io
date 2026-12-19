@@ -1,1 +1,45 @@
-import {pipeline} from "@/data/site";export const metadata={title:"Engineering"};export default function Page(){return <><section className="pagehero"><div className="container"><div className="eyebrow" style={{color:"#91adf5"}}>Engineering</div><h1>From design intent to working hardware.</h1><p>Our engineering workflow connects architectural exploration, RTL development, verification, prototyping, and implementation.</p></div></section><section className="section"><div className="container rows">{pipeline.map(([n,t,d])=><div className="rowitem" key={n}><div><div className="eyebrow">Stage {n}</div><h3>{t}</h3><p>{d}</p></div></div>)}</div></section></>}
+import type { Metadata } from "next";
+import { Cta, PageHead, Steps } from "@/components/Blocks";
+
+export const metadata: Metadata = {
+  title: "Engineering",
+  description: "How Siliqon takes semiconductor IP from specification to silicon.",
+};
+
+const principles = [
+  { title: "First-time-right design", text: "Rigorous verification ensures functional correctness before performance optimisation begins." },
+  { title: "Data-driven PPA", text: "Power, performance and area decisions are backed by modelling and measurement at every stage." },
+  { title: "Integration-ready deliverables", text: "Clean interfaces and documentation are planned from the outset to simplify SoC integration." },
+  { title: "Dedicated support", text: "Customers receive the documentation and engineering support needed to integrate and sign off with confidence." },
+];
+
+export default function EngineeringPage() {
+  return (
+    <>
+      <PageHead
+        title="From spec to silicon"
+        lede="A rigorous IP development flow, from architecture and RTL design through verification to SoC integration."
+      />
+      <section className="section">
+        <div className="wrap">
+          <h2 className="h2"><span className="slash" aria-hidden="true" />Development flow</h2>
+          <Steps />
+        </div>
+      </section>
+      <section className="section section-tint">
+        <div className="wrap">
+          <h2 className="h2"><span className="slash" aria-hidden="true" />Engineering principles</h2>
+          <div className="cols-2">
+            {principles.map((p) => (
+              <article key={p.title}>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Cta />
+    </>
+  );
+}

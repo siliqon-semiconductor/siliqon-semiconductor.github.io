@@ -1,2 +1,0 @@
-import Link from "next/link";
-export function Brand({light=false}:{light?:boolean}){return <Link href="/" className="brand" aria-label="Silliqon home" style={{color:light?"white":"var(--ink)"}}><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 4 57 18v28L32 60 7 46V18L32 4Z" stroke="#2855C7" strokeWidth="5"/><path d="m12 22 20 12 20-12M12 42l20-12 20 12" stroke={light?"#e7ecf6":"#101827"} strokeWidth="5"/></svg>Silliqon</Link>}

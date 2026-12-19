@@ -1,1 +1,83 @@
-import {notFound} from "next/navigation";import {products} from "@/data/site";export function generateStaticParams(){return products.map(p=>({slug:p.slug}))}export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=products.find(x=>x.slug===slug);return {title:p?.title??"Product",description:p?.description}}export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=products.find(x=>x.slug===slug);if(!p)notFound();return <><section className="pagehero"><div className="container"><div className="eyebrow" style={{color:"#91adf5"}}>{p.category}</div><h1>{p.title}</h1><p>{p.description}</p></div></section><section className="section"><div className="container"><div className="eyebrow">Product architecture</div><h2 className="title">Technical information</h2><p className="copy">This page is a product template. Replace this draft with approved architecture information, verified specifications, implementation status, applications, and documentation before making public product claims.</p><div className="research"><div className="panel"><h3>Architecture</h3><p className="copy">Add a reviewed block diagram and technical description.</p></div><div className="panel"><h3>Documentation</h3><p className="copy">Add datasheets and application notes when available.</p></div></div></div></section></>}
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Cta, PageHead } from "@/components/Blocks";
+import { ProductVisual } from "@/components/Specimens";
+import { productBySlug, products } from "@/data/site";
+
+export function generateStaticParams() {
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = productBySlug(slug);
+  return p ? { title: p.name, description: p.summary } : { title: "Product" };
+}
+
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = productBySlug(slug);
+  if (!p) notFound();
+  const others = products.filter((o) => o.slug !== p.slug);
+
+  return (
+    <>
+      <PageHead crumbs={[{ label: "Products", href: "/products/" }, { label: p.name, href: `/products/${p.slug}/` }]} title={p.headline} lede={p.summary} />
+
+      <section className="section">
+        <div className="wrap pd-hero">
+          <div className="section-head">
+            <h2 className="h2"><span className="slash" aria-hidden="true" />Overview</h2>
+            <p className="lede">{p.why}</p>
+          </div>
+          <div className="specimen"><ProductVisual slug={p.slug} live /></div>
+        </div>
+      </section>
+
+      <section className="section section-tint">
+        <div className="wrap">
+          <h2 className="h2"><span className="slash" aria-hidden="true" />Key features</h2>
+          <div className="features">
+            {p.capabilities.map((c) => (
+              <div className="feature" key={c.title}>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="split" style={{ marginTop: "clamp(48px, 6vw, 80px)" }}>
+            <h3 className="h3">Target applications</h3>
+            <ul className="tags">
+              {p.applications.map((a) => <li key={a}>{a}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="nda panel">
+            <div className="panel-in">
+              <div>
+                <h2 className="h3">Technical documentation</h2>
+                <p>Datasheets, architecture details and evaluation options are available under NDA.</p>
+              </div>
+              <Link href="/contact/" className="btn btn-primary">Request information</Link>
+            </div>
+          </div>
+          <h2 className="h3" style={{ margin: "clamp(56px, 7vw, 96px) 0 20px" }}>Related IP</h2>
+          <div className="next-links">
+            {others.map((o) => (
+              <Link key={o.slug} href={`/products/${o.slug}/`}>
+                <span>{o.short}</span>
+                <strong>{o.name}</strong>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Cta />
+    </>
+  );
+}

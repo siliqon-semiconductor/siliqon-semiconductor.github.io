@@ -1,6 +1,79 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import "@fontsource/play/400.css";
+import "@fontsource/play/700.css";
+import "@fontsource/share-tech-mono/400.css";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
+import { Backdrop } from "@/components/Backdrop";
+import { ScrollFx } from "@/components/ScrollFx";
 import { Footer } from "@/components/Footer";
-export const metadata: Metadata={metadataBase:new URL("https://siliqon-semiconductors.github.io"),title:{default:"Silliqon Semiconductors | Engineering the Next Generation of Silicon",template:"%s | Silliqon Semiconductors"},description:"Advanced semiconductor architectures, digital hardware, and silicon IP.",openGraph:{title:"Silliqon Semiconductors",description:"Engineering the next generation of silicon.",url:"https://siliqon-semiconductors.github.io",siteName:"Silliqon Semiconductors",type:"website"},robots:{index:true,follow:true}};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><Nav/><main>{children}</main><Footer/></body></html>}
+import { themeScript } from "@/components/ThemeToggle";
+import { site } from "@/data/site";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Siliqon Semiconductors — Engineering tomorrow’s silicon",
+    template: "%s — Siliqon Semiconductors",
+  },
+  description: site.description,
+  applicationName: site.name,
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: site.name,
+    title: "Siliqon Semiconductors",
+    description: site.description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Siliqon Semiconductors" }],
+  },
+  twitter: { card: "summary_large_image", title: "Siliqon Semiconductors", description: site.description, images: ["/og.png"] },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F7F9FD" },
+    { media: "(prefers-color-scheme: dark)", color: "#060C19" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
+
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/icon-512.png`,
+  description: site.description,
+  founder: [
+    { "@type": "Person", name: "Diksha Shekhawat", jobTitle: "Co-founder & CEO" },
+    { "@type": "Person", name: "Jugal Gandhi", jobTitle: "Co-founder & CTO" },
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+      </head>
+      <body>
+        <Backdrop />
+        <a className="skip" href="#main">Skip to content</a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        <ScrollFx />
+      </body>
+    </html>
+  );
+}

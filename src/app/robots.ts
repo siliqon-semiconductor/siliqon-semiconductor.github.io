@@ -1,2 +1,8 @@
+import type { MetadataRoute } from "next";
+import { site } from "@/data/site";
+
 export const dynamic = "force-static";
-import type {MetadataRoute} from "next";export default function robots():MetadataRoute.Robots{return {rules:{userAgent:"*",allow:"/"},sitemap:"https://siliqon-semiconductors.github.io/sitemap.xml"}}
+
+export default function robots(): MetadataRoute.Robots {
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${site.url}/sitemap.xml` };
+}

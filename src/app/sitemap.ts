@@ -1,2 +1,9 @@
+import type { MetadataRoute } from "next";
+import { products, site } from "@/data/site";
+
 export const dynamic = "force-static";
-import type {MetadataRoute} from "next";export default function sitemap():MetadataRoute.Sitemap{const base="https://siliqon-semiconductors.github.io";return ["","/technology","/products","/engineering","/research","/research/publications","/research/patents","/about","/contact"].map(path=>({url:base+path,lastModified:new Date(),changeFrequency:"monthly",priority:path===""?1:.7}))}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = ["/", "/products/", ...products.map((p) => `/products/${p.slug}/`), "/technology/", "/engineering/", "/about/", "/contact/"];
+  return paths.map((path) => ({ url: site.url + path, changeFrequency: "monthly", priority: path === "/" ? 1 : 0.7 }));
+}

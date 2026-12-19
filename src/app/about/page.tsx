@@ -1,1 +1,40 @@
-export const metadata={title:"About Silliqon"};export default function Page(){return <><section className="pagehero"><div className="container"><div className="eyebrow" style={{color:"#91adf5"}}>About Silliqon</div><h1>Built by engineers. Defined by precision.</h1><p>Silliqon Semiconductors focuses on semiconductor architectures, digital hardware, and silicon IP.</p></div></section><section className="section"><div className="container split"><div><div className="eyebrow">Our approach</div><h2 className="title">A focused approach to semiconductor engineering.</h2></div><p className="copy">We connect architecture, digital design, and implementation thinking to develop hardware technologies for evolving computing requirements. Add the approved company vision, mission, founding story, and team biographies here.</p></div></section><section className="section" style={{background:"#e9edf3"}}><div className="container"><div className="eyebrow">Founding team</div><h2 className="title">The people behind Silliqon.</h2><p className="copy">Add approved founder names, roles, biographies, and professional photographs before launch.</p></div></section></>}
+import type { Metadata } from "next";
+import { Cta, Founders, PageHead } from "@/components/Blocks";
+
+export const metadata: Metadata = {
+  title: "Company",
+  description: "Siliqon Semiconductors is a semiconductor IP company co-founded by Diksha Shekhawat (CEO) and Jugal Gandhi (CTO).",
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHead
+        title="Silicon IP for next-generation SoCs"
+        lede="Siliqon Semiconductors is a semiconductor IP company developing the core technologies behind tomorrow's computing systems."
+      />
+      <section className="section">
+        <div className="wrap split">
+          <h2 className="h2"><span className="slash" aria-hidden="true" />Our mission</h2>
+          <div className="prose">
+            <p>
+              Siliqon develops silicon IP for AI acceleration, RISC-V processing, posit arithmetic and post-quantum security,
+              enabling <strong>semiconductor companies of every size</strong> to build efficient, secure and differentiated SoCs.
+            </p>
+            <p>
+              Our focus is on the technologies that will define the next decade of computing, delivered with the engineering
+              rigour that production silicon demands.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="section section-tint">
+        <div className="wrap">
+          <h2 className="h2"><span className="slash" aria-hidden="true" />Leadership</h2>
+          <Founders />
+        </div>
+      </section>
+      <Cta title="Partner with us" text="Siliqon welcomes conversations with customers, partners and engineers who share our vision for next-generation silicon." />
+    </>
+  );
+}

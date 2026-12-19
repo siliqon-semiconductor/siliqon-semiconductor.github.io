@@ -1,3 +1,50 @@
-"use client";
-import {useState} from "react";
-export default function Page(){const [msg,setMsg]=useState("");function send(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent("Website enquiry from "+d.get("name"));const body=encodeURIComponent(`Name: ${d.get("name")}\nEmail: ${d.get("email")}\n\n${d.get("message")}`);setMsg("Your email application will open with the enquiry details. Connect a form backend for direct website submissions.");window.location.href=`mailto:hello@silliqon.com?subject=${subject}&body=${body}`}return <><section className="pagehero"><div className="container"><div className="eyebrow" style={{color:"#91adf5"}}>Contact</div><h1>Let's build what comes next.</h1><p>For semiconductor engineering, IP development, collaborations, and business enquiries, start a conversation.</p></div></section><section className="section"><div className="container split"><div><div className="eyebrow">Get in touch</div><h2 className="title">Tell us what you are building.</h2><p className="copy">Confirm hello@silliqon.com as the company inbox before launch.</p></div><form className="form" onSubmit={send}><label>Name<input name="name" required placeholder="Your name"/></label><label>Work email<input name="email" type="email" required placeholder="name@company.com"/></label><label>Message<textarea name="message" required placeholder="Tell us about your enquiry..."/></label><button className="button primary" type="submit">Prepare enquiry ↗</button><p className="copy" role="status" style={{fontSize:12}}>{msg}</p></form></div></section></>}
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHead } from "@/components/Blocks";
+import { ContactForm } from "@/components/ContactForm";
+import { site } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Talk to Siliqon Semiconductors about licensing IP, partnerships or custom silicon.",
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHead
+        title="Contact us"
+        lede="For IP licensing, partnerships, custom silicon or a technical briefing under NDA, please get in touch."
+      />
+      <section className="section">
+        <div className="wrap split">
+          <div className="contact-aside">
+            <h2 className="h3">Your enquiry</h2>
+            <p className="body">
+              Please share a brief overview of your product, the IP of interest and your timeline. Our team will respond
+              with next steps.
+            </p>
+            {site.email || site.linkedin ? (
+              <dl>
+                {site.email ? (<div><dt>Email</dt><dd><a className="link" href={`mailto:${site.email}`}>{site.email}</a></dd></div>) : null}
+                {site.linkedin ? (<div><dt>LinkedIn</dt><dd><a className="link" href={site.linkedin} target="_blank" rel="noopener noreferrer">Siliqon Semiconductors</a></dd></div>) : null}
+              </dl>
+            ) : null}
+          </div>
+          {site.email ? (
+            <ContactForm email={site.email} />
+          ) : (
+            <div className="panel">
+              <div className="panel-in" style={{ padding: "clamp(24px, 4vw, 48px)", display: "grid", gap: 16 }}>
+                <h2 className="h3">Contact details coming soon</h2>
+                <p className="body">
+                  Direct contact channels will be available shortly. In the meantime, explore our <Link className="link" href="/products/">IP portfolio</Link>.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}

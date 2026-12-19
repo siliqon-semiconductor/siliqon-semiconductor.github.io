@@ -1,2 +1,43 @@
-import Link from "next/link";import {Brand} from "./Brand";
-export function Footer(){return <footer className="footer"><div className="container"><div className="foot-top"><div><Brand light/><p style={{maxWidth:310,color:"#8995a8",fontSize:13,lineHeight:1.8}}>Advanced semiconductor architectures, digital hardware, and silicon IP for evolving computing needs.</p></div><div className="foot-links">{[["Technology","/technology"],["Products","/products"],["Engineering","/engineering"],["Research","/research"],["About","/about"],["Contact","/contact"]].map(([n,h])=><Link key={h} href={h}>{n}</Link>)}</div></div><div className="foot-bottom"><span>© {new Date().getFullYear()} Silliqon Semiconductors. All rights reserved.</span><span>Engineered with precision.</span></div></div></footer>}
+import Link from "next/link";
+import { LogoLockup } from "./brand/Logo";
+import { nav, products, site } from "@/data/site";
+
+export function Footer() {
+  const year = new Date().getFullYear();
+  return (
+    <footer className="footer">
+      <div className="wrap">
+        <div className="footer-top">
+          <div>
+            <Link href="/" className="footer-logo" aria-label="Siliqon Semiconductors, home">
+              <LogoLockup />
+            </Link>
+            <p>Silicon IP for AI acceleration, RISC-V processing, posit computing and post-quantum security.</p>
+          </div>
+          <div>
+            <h2>Products</h2>
+            <ul>
+              {products.map((p) => (
+                <li key={p.slug}><Link href={`/products/${p.slug}/`}>{p.name}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>Company</h2>
+            <ul>
+              {nav.filter((n) => n.href !== "/products/").map((n) => (
+                <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
+              ))}
+              <li><Link href="/contact/">Contact</Link></li>
+              {site.linkedin ? <li><a href={site.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a></li> : null}
+            </ul>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {year} Siliqon Semiconductors. All rights reserved.</span>
+          {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : null}
+        </div>
+      </div>
+    </footer>
+  );
+}
