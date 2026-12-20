@@ -110,15 +110,13 @@ p { text-wrap: pretty; }
 /* ---------- type ---------- */
 .display {
   font-size: var(--step-5);
-  line-height: 0.96;
-  letter-spacing: -0.012em;
-  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
 }
 .h2 {
   font-size: var(--step-4);
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.01em;
-  text-transform: uppercase;
 }
 .h3 { font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.005em; }
 .lede { font-size: var(--step-1); line-height: 1.5; color: var(--fg-2); max-width: 44ch; }
@@ -253,7 +251,7 @@ p { text-wrap: pretty; }
 }
 .sheet[hidden] { display: none; }
 .sheet a:not(.btn) {
-  font-size: var(--step-3); font-weight: 700; text-transform: uppercase;
+  font-size: var(--step-3); font-weight: 700;
   padding: 10px 0; border-bottom: 1px solid var(--line);
   display: flex; justify-content: space-between; align-items: center;
   animation: sheet-in .5s var(--ease-out) both;
@@ -303,7 +301,7 @@ p { text-wrap: pretty; }
 }
 .hero h1 .line { white-space: nowrap; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero h1 .line { display: block; overflow: hidden; padding-bottom: .04em; }
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.1em; }
 .hero h1 .line > span { display: block; animation: rise 1s var(--ease-out) both; animation-delay: calc(var(--i) * 90ms + 120ms); }
 .hero .lede, .hero-actions { animation: fade 1s var(--ease-out) both; animation-delay: 520ms; }
 @keyframes rise { from { transform: translateY(105%); } }
@@ -643,7 +641,7 @@ p { text-wrap: pretty; }
   -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000);
 }
 .cta-in { position: relative; display: grid; gap: 28px; justify-items: start; }
-.cta .h2 { max-width: 16ch; font-size: var(--step-5); line-height: .96; }
+.cta .h2 { max-width: 16ch; font-size: var(--step-5); line-height: 1.02; }
 .cta p { color: var(--cta-fg-2); max-width: 52ch; font-size: var(--step-1); }
 .cta .btn-primary { background: oklch(96% 0.01 262); color: oklch(20.5% 0.045 264); }
 .cta .btn-primary:hover { background: oklch(100% 0 0); }
@@ -699,7 +697,7 @@ p { text-wrap: pretty; }
 }
 .product-row .specimen { color: var(--fg-3); }
 .product-row .specimen svg { width: 100%; height: auto; max-height: 200px; }
-.product-row h2 { font-size: var(--step-3); line-height: 1.05; text-transform: uppercase; }
+.product-row h2 { font-size: var(--step-3); line-height: 1.1; }
 .product-row h2 a::after { content: ""; position: absolute; inset: 0; }
 .product-row p { color: var(--fg-2); margin-top: 12px; }
 .product-row ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--step--1); color: var(--fg-2); }

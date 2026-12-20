@@ -11,10 +11,10 @@ type BlockId = ProductSlug | "sram";
 type Block = { id: BlockId; x0: number; y0: number; x1: number; y1: number; label: string };
 
 const BLOCKS: Block[] = [
-  { id: "llm-accelerator", x0: -4.6, y0: -4.6, x1: 0.4, y1: 0.4, label: "LLM ACCELERATOR" },
+  { id: "llm-accelerator", x0: -4.6, y0: -4.6, x1: 0.4, y1: 0.4, label: "LLM accelerator" },
   { id: "risc-v", x0: 0.9, y0: -4.6, x1: 4.6, y1: -0.9, label: "RISC-V" },
-  { id: "posit", x0: 0.9, y0: -0.45, x1: 4.6, y1: 0.4, label: "POSIT" },
-  { id: "post-quantum", x0: -4.6, y0: 0.9, x1: 0.4, y1: 4.6, label: "POST-QUANTUM" },
+  { id: "posit", x0: 0.9, y0: -0.45, x1: 4.6, y1: 0.4, label: "Posit" },
+  { id: "post-quantum", x0: -4.6, y0: 0.9, x1: 0.4, y1: 4.6, label: "Post-quantum" },
   { id: "sram", x0: 0.9, y0: 0.9, x1: 4.6, y1: 4.6, label: "SRAM" },
 ];
 
