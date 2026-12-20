@@ -3,6 +3,7 @@ import "@fontsource/play/400.css";
 import "@fontsource/play/700.css";
 import "@fontsource/share-tech-mono/400.css";
 import "./globals.css";
+import "./color-fallback.css";
 import { Nav } from "@/components/Nav";
 import { Backdrop } from "@/components/Backdrop";
 import { ScrollFx } from "@/components/ScrollFx";

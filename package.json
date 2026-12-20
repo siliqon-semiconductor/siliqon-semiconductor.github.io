@@ -3,7 +3,8 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/gen-color-fallback.mjs && next dev",
+    "prebuild": "node scripts/gen-color-fallback.mjs",
     "build": "next build",
     "start": "npx serve out"
   },

@@ -114,10 +114,15 @@ export function DieHero() {
       // floor shadow: the package footprint, blurred once into an offscreen canvas
       shadow.width = canvas.width; shadow.height = canvas.height;
       const sc = shadow.getContext("2d")!;
-      sc.setTransform(dpr, 0, 0, dpr, 0, 0);
-      sc.filter = `blur(${Math.max(4, s * 0.9)}px)`;
-      sc.fillStyle = pal.shadow;
-      const f = [P(-6.3, -6.3, -0.9), P(6.3, -6.3, -0.9), P(6.3, 6.3, -0.9), P(-6.3, 6.3, -0.9)];
+      // Soft shadow via shadowBlur (works in every browser; canvas ctx.filter is missing in Safari).
+      // The shape is drawn off-canvas and only its offset shadow lands in view.
+      const OFF = shadow.width + 100;
+      sc.setTransform(1, 0, 0, 1, 0, 0);
+      sc.shadowColor = pal.shadow;
+      sc.shadowBlur = Math.max(8, s * 1.8) * dpr;
+      sc.shadowOffsetX = OFF;
+      sc.fillStyle = "#000";
+      const f = [P(-6.3, -6.3, -0.9), P(6.3, -6.3, -0.9), P(6.3, 6.3, -0.9), P(-6.3, 6.3, -0.9)].map(([x, y]) => [x * dpr - OFF, y * dpr]);
       sc.beginPath(); sc.moveTo(f[0][0], f[0][1]); f.slice(1).forEach((q) => sc.lineTo(q[0], q[1])); sc.closePath(); sc.fill();
       if (!running) frame(performance.now());
     };
