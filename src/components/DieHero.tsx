@@ -122,23 +122,46 @@ export function DieHero() {
       if (!running) frame(performance.now());
     };
 
-    // NoC route: a loop around the block gutters
-    const route: [number, number][] = [
-      [-4.8, -4.8], [0.65, -4.8], [4.8, -4.8], [4.8, -0.68], [4.8, 0.65], [4.8, 4.8], [0.65, 4.8], [-4.8, 4.8], [-4.8, 0.65], [0.65, 0.65], [0.65, -4.8],
-    ];
-    const segLens = route.slice(1).map((p, i) => Math.hypot(p[0] - route[i][0], p[1] - route[i][1]));
-    const total = segLens.reduce((a, b) => a + b, 0);
-    const along = (u: number): [number, number] => {
-      let d = ((u % 1) + 1) % 1 * total;
-      for (let i = 0; i < segLens.length; i++) {
-        if (d <= segLens[i]) {
-          const t = d / segLens[i];
-          return [route[i][0] + (route[i + 1][0] - route[i][0]) * t, route[i][1] + (route[i + 1][1] - route[i][1]) * t];
-        }
-        d -= segLens[i];
-      }
-      return route[route.length - 1];
+    // On-chip network: a closed ring around the blocks, plus two cross buses through the gutters.
+    type Route = { pts: [number, number][]; closed: boolean; cum: number[]; total: number };
+    const mkRoute = (pts: [number, number][], closed: boolean): Route => {
+      const v = closed ? [...pts, pts[0]] : pts;
+      const cum = [0];
+      for (let i = 1; i < v.length; i++) cum.push(cum[i - 1] + Math.hypot(v[i][0] - v[i - 1][0], v[i][1] - v[i - 1][1]));
+      return { pts: v, closed, cum, total: cum[cum.length - 1] };
     };
+    const routes: Route[] = [
+      mkRoute([[-4.8, -4.8], [4.8, -4.8], [4.8, 4.8], [-4.8, 4.8]], true),
+      mkRoute([[-4.8, 0.65], [4.8, 0.65]], false),
+      mkRoute([[0.65, -4.8], [0.65, 4.8]], false),
+    ];
+    const pointAt = (r: Route, d: number): [number, number] => {
+      d = r.closed ? ((d % r.total) + r.total) % r.total : Math.max(0, Math.min(r.total, d));
+      for (let i = 1; i < r.cum.length; i++) {
+        if (d <= r.cum[i]) {
+          const f = (d - r.cum[i - 1]) / (r.cum[i] - r.cum[i - 1] || 1);
+          return [r.pts[i - 1][0] + (r.pts[i][0] - r.pts[i - 1][0]) * f, r.pts[i - 1][1] + (r.pts[i][1] - r.pts[i - 1][1]) * f];
+        }
+      }
+      return r.pts[r.pts.length - 1];
+    };
+    /** Polyline from distance d0 to d1 along a route, including every corner in between. */
+    const walk = (r: Route, d0: number, d1: number): [number, number][] => {
+      const out: [number, number][] = [pointAt(r, d0)];
+      const laps = r.closed ? [Math.floor(d0 / r.total), Math.floor(d0 / r.total) + 1] : [0];
+      for (const m of laps) for (let i = 0; i < r.cum.length; i++) {
+        const v = r.cum[i] + m * r.total;
+        if (v > d0 && v < d1) out.push(r.pts[i]);
+      }
+      out.push(pointAt(r, d1));
+      return out;
+    };
+    // packets: [route, speed (units/s), start offset, direction]
+    const packets: [number, number, number, 1 | -1][] = [
+      [0, 2.4, 0, 1], [0, 2.4, 9.6, 1], [0, 2.4, 19.2, 1], [0, 2.4, 28.8, 1],
+      [1, 2.0, 0, 1], [1, 2.0, 6.5, -1], [2, 2.0, 3.2, 1], [2, 2.0, 9.0, -1],
+    ];
+    const TRAIL = 1.5;
 
     const frame = (now: number) => {
       const t = reduce ? 6.2 : (now - start) / 1000;
@@ -189,7 +212,11 @@ export function DieHero() {
 
       // NoC wires
       ctx.globalAlpha = 0.35 + 0.65 * power;
-      for (let i = 0; i < route.length - 1; i++) line(P(route[i][0], route[i][1], Z), P(route[i + 1][0], route[i + 1][1], Z), pal.blkEdge, Math.max(1, s * 0.06));
+      for (const r of routes) {
+        ctx.beginPath();
+        r.pts.forEach(([x, y], i) => { const [px, py] = P(x, y, Z); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+        ctx.strokeStyle = pal.blkEdge; ctx.lineWidth = Math.max(1, s * 0.06); ctx.lineJoin = "round"; ctx.stroke();
+      }
       ctx.globalAlpha = 1;
 
       // blocks
@@ -273,15 +300,31 @@ export function DieHero() {
         }
       }
 
-      // packets on the NoC
+      // packets on the NoC: fading trails that follow the wires around corners
       if (power > 0) {
-        for (let k = 0; k < 7; k++) {
-          const u = t * 0.06 + k / 7;
-          const a = along(u), b2 = along(u - 0.018);
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        const lw = Math.max(1.6, s * 0.12);
+        for (const [ri, speed, off, dir] of packets) {
+          const r = routes[ri];
+          const span = r.closed ? r.total : r.total + TRAIL;
+          const head = (((t * speed + off) % span) + span) % span;
+          let d1 = head, d0 = head - TRAIL;
+          if (!r.closed) { d0 = Math.max(0, d0); d1 = Math.min(r.total, d1); if (d1 - d0 < 0.02) continue; }
+          const map = (d: number) => (dir === 1 || r.closed ? d : r.total - d);
+          const N = 6;
+          for (let j = 0; j < N; j++) {
+            const a0 = d0 + ((d1 - d0) * j) / N, a1 = d0 + ((d1 - d0) * (j + 1)) / N;
+            const seg = dir === 1 || r.closed ? walk(r, a0, a1) : walk(r, map(a1), map(a0)).reverse();
+            ctx.beginPath();
+            seg.forEach(([x, y], i) => { const [px, py] = P(x, y, Z + 0.02); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+            ctx.globalAlpha = power * ((j + 1) / N);
+            ctx.strokeStyle = pal.signal; ctx.lineWidth = lw; ctx.stroke();
+          }
+          const [hx, hy] = P(...pointAt(r, map(d1)), Z + 0.02);
           ctx.globalAlpha = power;
-          line(P(b2[0], b2[1], Z + 0.02), P(a[0], a[1], Z + 0.02), pal.signal, Math.max(1.6, s * 0.12));
-          ctx.globalAlpha = 1;
+          ctx.fillStyle = pal.signal; ctx.beginPath(); ctx.arc(hx, hy, lw * 0.75, 0, Math.PI * 2); ctx.fill();
         }
+        ctx.globalAlpha = 1; ctx.lineCap = "butt";
       }
 
       for (const [px, py] of pads) wire(px, py, true);
