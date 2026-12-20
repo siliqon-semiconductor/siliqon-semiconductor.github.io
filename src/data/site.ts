@@ -133,12 +133,14 @@ export const founders = [
   {
     name: "Diksha Shekhawat",
     initials: "DS",
+    photo: "/team/diksha-shekhawat",
     role: "Co-founder & CEO",
     text: "Leads company strategy, partnerships and customer engagements.",
   },
   {
     name: "Jugal Gandhi",
     initials: "JG",
+    photo: "/team/jugal-gandhi",
     role: "Co-founder & CTO",
     text: "Leads architecture and engineering across the IP portfolio.",
   },

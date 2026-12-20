@@ -28,7 +28,14 @@ export function Founders() {
       {founders.map((f) => (
         <article className="panel person" key={f.name}>
           <div className="panel-in">
-            <div className="monogram" aria-hidden="true">{f.initials}</div>
+            {f.photo ? (
+              <picture className="portrait">
+                <source srcSet={`${f.photo}.webp`} type="image/webp" />
+                <img src={`${f.photo}.jpg`} alt={`Portrait of ${f.name}`} width={480} height={480} loading="lazy" decoding="async" />
+              </picture>
+            ) : (
+              <div className="monogram" aria-hidden="true">{f.initials}</div>
+            )}
             <div>
               <h3>{f.name}</h3>
               <p className="role">{f.role}</p>
