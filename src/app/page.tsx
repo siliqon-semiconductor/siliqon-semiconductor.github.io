@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DieHero } from "@/components/DieHero";
 import { ProductVisual } from "@/components/Specimens";
-import { Arrow, Cta, Founders, Steps } from "@/components/Blocks";
+import { Arrow, Cta, Steps, Team } from "@/components/Blocks";
 import { limits, products, productBySlug } from "@/data/site";
 
 const tileClass: Record<string, string> = {
@@ -115,10 +115,10 @@ export default function Home() {
       <section className="section section-tint" aria-labelledby="team-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="team-title" className="h2"><span className="slash" aria-hidden="true" />Leadership</h2>
-            <p className="lede">Siliqon Semiconductors is led by its co-founders, bringing together business leadership and deep hardware engineering expertise.</p>
+            <h2 id="team-title" className="h2"><span className="slash" aria-hidden="true" />Our team</h2>
+            <p className="lede">Siliqon brings together business strategy, hardware engineering expertise and international partnerships.</p>
           </div>
-          <Founders />
+          <Team />
         </div>
       </section>
 

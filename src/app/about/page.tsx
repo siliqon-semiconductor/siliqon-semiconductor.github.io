@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cta, Founders, PageHead } from "@/components/Blocks";
+import { Cta, PageHead, Team } from "@/components/Blocks";
 
 export const metadata: Metadata = {
   title: "Company",
@@ -30,8 +30,8 @@ export default function AboutPage() {
       </section>
       <section className="section section-tint">
         <div className="wrap">
-          <h2 className="h2"><span className="slash" aria-hidden="true" />Leadership</h2>
-          <Founders />
+          <h2 className="h2"><span className="slash" aria-hidden="true" />Our team</h2>
+          <Team />
         </div>
       </section>
       <Cta title="Partner with us" text="Siliqon welcomes conversations with customers, partners and engineers who share our vision for next-generation computing." />

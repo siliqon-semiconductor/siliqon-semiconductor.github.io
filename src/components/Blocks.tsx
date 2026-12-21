@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { founders, steps } from "@/data/site";
+import { steps, team } from "@/data/site";
 
 export function Arrow() {
   return (
@@ -22,10 +22,10 @@ export function Steps() {
   );
 }
 
-export function Founders() {
+export function Team() {
   return (
     <div className="people">
-      {founders.map((f) => (
+      {team.map((f) => (
         <article className="panel person" key={f.name}>
           <div className="panel-in">
             {f.photo ? (

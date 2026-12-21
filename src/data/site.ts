@@ -129,7 +129,7 @@ export const steps = [
   { title: "Delivery & support", text: "IP delivery, documentation and SoC integration support." },
 ];
 
-export const founders = [
+export const team: { name: string; initials: string; role: string; text: string; photo?: string }[] = [
   {
     name: "Diksha Shekhawat",
     initials: "DS",
@@ -143,6 +143,12 @@ export const founders = [
     photo: "/team/jugal-gandhi",
     role: "Co-founder & CTO",
     text: "Leads architecture and engineering across the IP portfolio.",
+  },
+  {
+    name: "Rushi Bhuva",
+    initials: "RB",
+    role: "Head of International Business",
+    text: "Leads overseas partnerships and customer relations from North America.",
   },
 ];
 
