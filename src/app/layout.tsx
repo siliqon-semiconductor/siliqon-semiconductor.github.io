@@ -8,6 +8,7 @@ import { Nav } from "@/components/Nav";
 import { Backdrop } from "@/components/Backdrop";
 import { ScrollFx } from "@/components/ScrollFx";
 import { TextFit } from "@/components/TextFit";
+import { CursorFx } from "@/components/CursorFx";
 import { Footer } from "@/components/Footer";
 import { themeScript } from "@/components/ThemeToggle";
 import { site } from "@/data/site";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <ScrollFx />
         <TextFit />
+        <CursorFx />
       </body>
     </html>
   );

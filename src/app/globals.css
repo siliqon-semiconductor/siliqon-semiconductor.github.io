@@ -1222,6 +1222,21 @@ main p:not(.tagline):not(.flag):not(.small):not(.role):not(.crumbs), main dd, fo
 .region p:last-child { color: var(--fg-2); }
 @media (max-width: 760px) { .regions { grid-template-columns: 1fr; } }
 
+/* ---------- cursor ring ---------- */
+.cursor-ring { position: fixed; left: 0; top: 0; z-index: 100; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; will-change: transform; }
+.cursor-ring[data-visible="true"] { opacity: 1; }
+.cursor-ring span {
+  position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%;
+  border: 1.5px solid color-mix(in oklch, var(--accent) 65%, transparent);
+  background: transparent;
+  transition: transform .45s var(--ease-out), background-color .3s ease, border-color .3s ease, opacity .25s ease;
+}
+.cursor-ring[data-state="link"] span { transform: scale(1.55); background: color-mix(in oklch, var(--fg) 7%, transparent); border-color: color-mix(in oklch, var(--fg) 55%, transparent); }
+.cursor-ring[data-state="text"] span { transform: scale(.4); opacity: 0; }
+.cursor-ring[data-down="true"] span { transform: scale(.78); }
+.cursor-ring[data-state="link"][data-down="true"] span { transform: scale(1.25); }
+@media (hover: none), (pointer: coarse) { .cursor-ring { display: none; } }
+
 /* ---------- theme switch transition ---------- */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: reveal .7s var(--ease-io); }
