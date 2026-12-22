@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const directions = [
   {
     title: "Hardware roots of trust",
-    text: "Every secure system needs an anchor that software cannot alter. Our flagship work builds that anchor directly into silicon, drawing on doctoral research in the field.",
+    text: "Every secure system needs an anchor that software cannot alter. Our flagship work builds that anchor directly into silicon.",
     href: "/products/root-of-trust/",
     cta: "Hardware Root of Trust",
   },

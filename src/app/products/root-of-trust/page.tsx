@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cta } from "@/components/Blocks";
 import { Icon, type IconName } from "@/components/Icons";
-import { RotArt } from "@/components/Illustrations";
+import { RotAuto } from "@/components/RotAuto";
 import { RotChain } from "@/components/RotChain";
 import { productBySlug } from "@/data/site";
 
@@ -81,7 +81,7 @@ export default function RootOfTrustPage() {
               <a href="#chain" className="btn btn-ghost">See how it works</a>
             </div>
           </div>
-          <div className="rot-hero-art"><RotArt /></div>
+          <div className="rot-hero-art"><RotAuto /></div>
         </div>
       </section>
 
@@ -156,27 +156,14 @@ export default function RootOfTrustPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="research-title">
-        <div className="wrap research">
-          <span className="research-mark" aria-hidden="true"><Icon name="learn" /></span>
-          <div>
-            <h2 id="research-title" className="h3">Grounded in research</h2>
-            <p>
-              This product is led by our CTO, Jugal Gandhi, whose doctoral research focused on hardware roots of trust. That
-              foundation shapes every architectural decision we make.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-tint" aria-labelledby="where-title">
+      <section className="section" aria-labelledby="where-title">
         <div className="wrap split">
           <h2 id="where-title" className="h3">Target applications</h2>
           <ul className="tags">{p.applications.map((a) => <li key={a}>{a}</li>)}</ul>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="faq-title">
+      <section className="section section-tint" aria-labelledby="faq-title">
         <div className="wrap split">
           <h2 id="faq-title" className="h2"><span className="slash" aria-hidden="true" />Questions</h2>
           <div className="faq">

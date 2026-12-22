@@ -194,74 +194,112 @@ export function PqcArt({ className = "" }: { className?: string }) {
 
 export const CHAIN = ["Hardware root of trust", "Boot ROM", "Bootloader", "Firmware", "Operating system", "Applications"];
 
-/** Chain of trust as an isometric tower. Each layer is solid, tapers upward and carries its own colour and top-face motif:
-    ROM bit grid, loader chevrons, firmware traces, OS windows, application dots.
-    `active` (1–6) lights layers up to that index for scroll-driven use; without it the chain verifies itself on a loop. */
-export function RotArt({ active, className = "" }: { active?: number; className?: string }) {
+/** Chain of trust as an isometric tower. Each layer is solid, tapers upward and carries an icon of what it is:
+    memory bits and a padlock (boot ROM), power symbol and loading bar (bootloader), a microchip (firmware),
+    windows and a taskbar (operating system), a home-screen grid (applications). `active` (0–6) lights layers up to
+    that index; each newly lit layer lifts and animates its icon. Use RotAuto for a self-running loop. */
+export function RotArt({ active = 6, className = "" }: { active?: number; className?: string }) {
   const { P, pts, box, seg } = iso(24, 196, 372);
   const zBase = 0.85, t = 0.4, step = 1.95;
   const half = [3.4, 3.0, 2.7, 2.4, 2.1, 1.8];
   const z0 = (i: number) => zBase + step * i - t; // bottom of layer i (1..5)
   const labelX = 380;
-  const mode = active === undefined ? "rot-auto" : "rot-driven";
-  const on = (i: number) => active === undefined || active > i;
+  const on = (i: number) => active > i;
   const flat = (a: [number, number][], z: number) => pts(a.map(([x, y]) => [x, y, z] as [number, number, number]));
+  const sq = (x: number, y: number, w: number, h: number, z: number) => flat([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], z);
+  const pt = (x: number, y: number, z: number) => P(x, y, z).map((v) => v.toFixed(1)).join(" ");
+  const d = (k: number) => ({ ["--d" as string]: k });
 
   const motif = (i: number, z: number) => {
-    const h = half[i];
     switch (i) {
-      case 1: { // Boot ROM: fixed bit grid
-        const cells: React.ReactElement[] = [];
-        const n = 5, pitch = (2 * h - 1.2) / n;
-        for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) {
-          if ((a * 3 + b * 7) % 4 === 0) continue;
-          const x = -h + 0.6 + a * pitch, y = -h + 0.6 + b * pitch;
-          cells.push(<polygon key={`${a}${b}`} className="rot-pat-fill" points={flat([[x, y], [x + pitch * 0.62, y], [x + pitch * 0.62, y + pitch * 0.62], [x, y + pitch * 0.62]], z)} />);
+      case 1: { // Boot ROM: memory bits + padlock (immutable)
+        const bits: React.ReactElement[] = [];
+        for (let a = 0; a < 4; a++) for (let b = 0; b < 3; b++) {
+          bits.push(<polygon key={`${a}${b}`} className="rot-pat-fill m-bit" style={d(a + b * 4)} points={sq(0.15 + a * 0.6, 0.0 + b * 0.55, 0.4, 0.36, z)} />);
         }
-        return cells;
-      }
-      case 2: // Bootloader: progress bars along both visible front edges (loading the next stage)
+        const [lx, ly] = P(1.35, 2.25, z);
         return (
           <g>
-            <polygon className="rot-pat" points={flat([[-1.9, 1.85], [1.9, 1.85], [1.9, 2.3], [-1.9, 2.3]], z)} />
-            <polygon className="rot-pat-fill" points={flat([[-1.9, 1.85], [0.6, 1.85], [0.6, 2.3], [-1.9, 2.3]], z)} />
-            <polygon className="rot-pat" points={flat([[1.85, -1.9], [2.3, -1.9], [2.3, 1.9], [1.85, 1.9]], z)} />
-            <polygon className="rot-pat-fill" points={flat([[1.85, -1.9], [2.3, -1.9], [2.3, -0.2], [1.85, -0.2]], z)} />
+            {bits}
+            <g transform={`translate(${lx.toFixed(1)} ${ly.toFixed(1)}) scale(1 0.62)`}>
+              <g className="m-pop" style={d(12)}>
+                <path className="rot-pat m-shackle" d="M-5 -3 v-5 a5 5 0 0 1 10 0 v5" />
+                <rect className="rot-pat-fill" x="-8" y="-3" width="16" height="12" rx="1.5" />
+              </g>
+            </g>
           </g>
         );
-      case 3: // Firmware: circuit traces with vias
+      }
+      case 2: { // Bootloader: power symbol + loading bar
+        const [cx, cy] = P(1.6, 1.55, z);
         return (
           <g>
-            {[[[-1.9, -1.2], [-0.4, -1.2], [-0.4, 0.4], [1.6, 0.4]], [[-1.9, 0.9], [0.4, 0.9], [0.4, 1.8]], [[0.8, -1.9], [0.8, -0.5], [1.8, -0.5]]].map((path, k) => (
-              <polyline key={k} className="rot-pat" points={flat(path as [number, number][], z)} />
-            ))}
-            {[[1.6, 0.4], [0.4, 1.8], [1.8, -0.5], [-1.9, -1.2], [-1.9, 0.9], [0.8, -1.9]].map(([x, y], k) => {
-              const [cx, cy] = P(x, y, z);
-              return <ellipse key={k} className="rot-pat-fill" cx={cx} cy={cy} rx="3.2" ry="1.9" />;
+            <g transform={`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(1 0.577)`}>
+              <g className="m-pop" style={d(0)}>
+                <path className="rot-pat rot-thick" d="M-8.5 -9.5 A 13 13 0 1 0 8.5 -9.5" />
+                <path className="rot-pat rot-thick" d="M0 -15 v 12" />
+              </g>
+            </g>
+            <polyline className="rot-pat rot-track" points={`${pt(-1.9, 2.2, z)} ${pt(1.9, 2.2, z)}`} />
+            <polyline className="rot-pat-line m-fill" pathLength={1} points={`${pt(-1.9, 2.2, z)} ${pt(1.9, 2.2, z)}`} />
+          </g>
+        );
+      }
+      case 3: { // Firmware: microchip with pins and traces
+        const c0 = 0.35, c1 = 1.65;
+        const pins: React.ReactElement[] = [];
+        [0.6, 1.0, 1.4].forEach((p, k) => {
+          pins.push(<polyline key={`a${k}`} className="rot-pat" points={`${pt(p, c1, z)} ${pt(p, c1 + 0.28, z)}`} />);
+          pins.push(<polyline key={`b${k}`} className="rot-pat" points={`${pt(c1, p, z)} ${pt(c1 + 0.28, p, z)}`} />);
+          pins.push(<polyline key={`c${k}`} className="rot-pat" points={`${pt(p, c0, z)} ${pt(p, c0 - 0.28, z)}`} />);
+          pins.push(<polyline key={`e${k}`} className="rot-pat" points={`${pt(c0, p, z)} ${pt(c0 - 0.28, p, z)}`} />);
+        });
+        return (
+          <g>
+            <polyline className="rot-pat m-draw" pathLength={1} points={`${pt(0.07, 1.0, z)} ${pt(-0.9, 1.0, z)} ${pt(-0.9, 1.95, z)}`} />
+            <polyline className="rot-pat m-draw" pathLength={1} style={d(2)} points={`${pt(1.0, 1.93, z)} ${pt(1.0, 2.15, z)} ${pt(-0.3, 2.15, z)}`} />
+            <polyline className="rot-pat m-draw" pathLength={1} style={d(4)} points={`${pt(1.93, 0.6, z)} ${pt(2.15, 0.6, z)} ${pt(2.15, -0.6, z)}`} />
+            {pins}
+            <polygon className="rot-pat" points={sq(c0, c0, c1 - c0, c1 - c0, z)} />
+            <polygon className="rot-pat-fill m-pop" style={d(3)} points={sq(0.7, 0.7, 0.6, 0.6, z)} />
+            {[[-0.9, 1.95], [-0.3, 2.15], [2.15, -0.6]].map(([x, y], k) => {
+              const [vx, vy] = P(x, y, z);
+              return <ellipse key={k} className="rot-pat-fill m-pop" style={d(6 + k)} cx={vx} cy={vy} rx="3.4" ry="2" />;
             })}
           </g>
         );
-      case 4: // Operating system: window tiles with title bars
-        return [[-1.7, -1.7], [0.15, -1.7], [-1.7, 0.15], [0.15, 0.15]].map(([x, y], k) => (
-          <g key={k}>
-            <polygon className="rot-pat" points={flat([[x, y], [x + 1.5, y], [x + 1.5, y + 1.5], [x, y + 1.5]], z)} />
-            <polygon className="rot-pat-fill" points={flat([[x, y], [x + 1.5, y], [x + 1.5, y + 0.38], [x, y + 0.38]], z)} />
+      }
+      case 4: { // Operating system: overlapping windows + taskbar
+        const win = (x: number, y: number, w: number, h: number, k: number) => (
+          <g key={k} className="m-open" style={d(k)}>
+            <polygon className="rot-pat rot-win" points={sq(x, y, w, h, z)} />
+            <polygon className="rot-pat-fill" points={sq(x, y, w, 0.3, z)} />
           </g>
-        ));
-      case 5: { // Applications: app dots
-        const dots: React.ReactElement[] = [];
+        );
+        return (
+          <g>
+            {win(-1.0, -0.4, 1.7, 1.45, 0)}
+            {win(0.15, 0.35, 1.7, 1.3, 1)}
+            <polygon className="rot-pat" points={sq(-1.85, 1.82, 3.7, 0.22, z)} />
+            {[0, 1, 2].map((k) => <polygon key={k} className="rot-pat-fill m-pop" style={d(2 + k)} points={sq(-1.7 + k * 0.4, 1.86, 0.26, 0.14, z)} />)}
+          </g>
+        );
+      }
+      case 5: { // Applications: home-screen grid
+        const tiles: React.ReactElement[] = [];
         for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) {
-          const [cx, cy] = P(-1.15 + a * 1.15, -1.15 + b * 1.15, z);
-          dots.push(<ellipse key={`${a}${b}`} className="rot-pat-fill" cx={cx} cy={cy} rx="7" ry="4" />);
+          const k = a + b * 3;
+          tiles.push(<polygon key={k} className={`m-pop ${k === 4 ? "rot-app-hi" : "rot-pat-fill"}`} style={d(k)} points={sq(-1.4 + a * 1.0, -1.4 + b * 1.0, 0.78, 0.78, z)} />);
         }
-        return dots;
+        return tiles;
       }
     }
     return null;
   };
 
+  const [kx, ky] = P(0, 0, zBase);
   return (
-    <svg viewBox="0 0 560 500" className={`art rot-art ${mode} ${className}`} role="img"
+    <svg viewBox="0 0 560 500" className={`art rot-art ${className}`} role="img"
       aria-label="Illustration of a verified start-up sequence: boot ROM, bootloader, firmware, operating system and applications, each checked in turn from a hardware root of trust.">
       <defs>
         <radialGradient id="rot-glow"><stop offset="0" className="art-glow-0" /><stop offset="1" className="art-glow-1" /></radialGradient>
@@ -278,6 +316,12 @@ export function RotArt({ active, className = "" }: { active?: number; className?
         <Box b={box(-3.4, -3.4, 3.4, 3.4, 0, zBase)} cls={["rot-chip", "rot-chip-l", "rot-chip-r"]} edge="rot-chip-edge" />
         <polygon points={box(-1.5, -1.5, 1.5, 1.5, zBase, zBase).top} className="rot-ring" />
         <polygon points={box(-0.95, -0.95, 0.95, 0.95, zBase, zBase).top} className="rot-core" />
+        <g transform={`translate(${kx.toFixed(1)} ${ky.toFixed(1)}) scale(1 0.62)`}>
+          <g className="m-pop" style={d(1)}>
+            <circle className="rot-key" cx="0" cy="-5" r="6" />
+            <path className="rot-key" d="M-3.5 -1 L 3.5 -1 L 5.5 11 L -5.5 11 Z" />
+          </g>
+        </g>
       </g>
       {[1, 2, 3, 4, 5].map((i) => {
         const h = half[i], zb = z0(i), zt = zb + t;
@@ -304,8 +348,8 @@ export function RotArt({ active, className = "" }: { active?: number; className?
         return (
           <g key={name} className={`rot-label ${on(i) ? "on" : ""}`} style={{ ["--i" as string]: i }}>
             <line x1={x0 + 5} y1={y0} x2={labelX - 14} y2={y0} className="rot-leader" />
-            <g transform={`translate(${labelX - 3} ${y0})`} className="rot-check">
-              <circle r="8" /><path d="M-3.5 0l2.3 2.3 4.5-4.5" />
+            <g transform={`translate(${labelX - 3} ${y0})`}>
+              <g className="rot-check"><circle r="8" /><path d="M-3.5 0l2.3 2.3 4.5-4.5" /></g>
             </g>
             <text x={labelX + 12} y={y0} dominantBaseline="central" className="rot-text">{name}</text>
           </g>

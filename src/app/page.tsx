@@ -2,7 +2,7 @@ import Link from "next/link";
 import { DieHero } from "@/components/DieHero";
 import { Icon, type IconName } from "@/components/Icons";
 import { IndustryArt } from "@/components/IndustryArt";
-import { RotArt } from "@/components/Illustrations";
+import { RotAuto } from "@/components/RotAuto";
 import { ProductVisual } from "@/components/Specimens";
 import { Arrow, Cta, Steps, Team } from "@/components/Blocks";
 import { industries, limits, products, productBySlug } from "@/data/site";
@@ -74,7 +74,7 @@ export default function Home() {
 
       <section className="section flagship" aria-labelledby="flag-title">
         <div className="wrap flagship-grid">
-          <div className="flagship-art"><RotArt /></div>
+          <div className="flagship-art"><RotAuto /></div>
           <div className="flagship-copy">
             <p className="flag"><Icon name="shield" /> Flagship IP</p>
             <h2 id="flag-title" className="h2">Hardware root of trust</h2>
@@ -82,7 +82,6 @@ export default function Home() {
               The immutable anchor of a secure SoC. Secure boot, device identity and key protection, in an isolated core that is
               ready for post-quantum cryptography.
             </p>
-            <p className="body">Developed under the technical leadership of our CTO, whose doctoral research focused on this field.</p>
             <div className="hero-actions">
               <Link href="/products/root-of-trust/" className="btn btn-primary">Explore the root of trust</Link>
             </div>

@@ -1,7 +1,8 @@
 /* Small technical diagrams, one per IP family. Each animates on hover/focus of its tile,
    or continuously when `live` is set (product detail pages). CSS lives in globals.css. */
 import type { ProductSlug } from "@/data/site";
-import { LlmArt, PqcArt, RotArt } from "./Illustrations";
+import { LlmArt, PqcArt } from "./Illustrations";
+import { RotAuto } from "./RotAuto";
 
 const cut = (x: number, y: number, w: number, h: number, c = 5) =>
   `${x + c * 1.732},${y} ${x + w},${y} ${x + w},${y + h - c} ${x + w - c * 1.732},${y + h} ${x},${y + h} ${x},${y + c}`;
@@ -127,7 +128,7 @@ export function Specimen({ slug, live = false }: { slug: ProductSlug; live?: boo
     case "post-quantum":
       return <Butterfly live={live} />;
     case "root-of-trust":
-      return <RotArt />;
+      return <RotAuto />;
   }
 }
 
@@ -135,6 +136,6 @@ export function Specimen({ slug, live = false }: { slug: ProductSlug; live?: boo
 export function ProductVisual({ slug, live = false }: { slug: ProductSlug; live?: boolean }) {
   if (slug === "llm-accelerator") return <LlmArt />;
   if (slug === "post-quantum") return <PqcArt />;
-  if (slug === "root-of-trust") return <RotArt />;
+  if (slug === "root-of-trust") return <RotAuto />;
   return <Specimen slug={slug} live={live} />;
 }

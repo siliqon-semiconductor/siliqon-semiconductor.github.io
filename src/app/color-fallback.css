@@ -16,6 +16,9 @@
   :root { --accent-wash: oklch(51.5% 0.205 265 / 0.08); }
   :root { --signal: oklch(62% 0.1 220); }
   :root { --logo-accent: #2350d9; }
+  :root { --btn-bg: oklch(51.5% 0.205 265); }
+  :root { --btn-bg-hover: oklch(46% 0.2 265); }
+  :root { --wave-mid: oklch(50% 0.12 220); }
   :root { --f-sign: oklch(55% 0.2 25); }
   :root { --f-regime: oklch(52% 0.13 150); }
   :root { --f-exp: oklch(51.5% 0.205 265); }
@@ -56,6 +59,9 @@
   :root[data-theme="dark"] { --accent-wash: oklch(62% 0.19 265 / 0.14); }
   :root[data-theme="dark"] { --signal: oklch(82% 0.12 205); }
   :root[data-theme="dark"] { --logo-accent: #5b83ff; }
+  :root[data-theme="dark"] { --btn-bg: oklch(50% 0.2 265); }
+  :root[data-theme="dark"] { --btn-bg-hover: oklch(56% 0.19 265); }
+  :root[data-theme="dark"] { --wave-mid: oklch(82% 0.12 205); }
   :root[data-theme="dark"] { --f-sign: oklch(72% 0.16 25); }
   :root[data-theme="dark"] { --f-regime: oklch(78% 0.14 150); }
   :root[data-theme="dark"] { --f-exp: oklch(72% 0.15 265); }

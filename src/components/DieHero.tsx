@@ -31,13 +31,13 @@ const PALETTES: Record<"light" | "dark", Pal> = {
   light: {
     subTop: "#DDE4F0", subL: "#C5CFE0", subR: "#B2BED3", pad: "#9EABC4", wire: "rgba(80,96,130,.55)", shadow: "rgba(12,22,44,.20)",
     dieTop: "#111C36", dieL: "#0A1226", dieR: "#070D1C", dieEdge: "#2C3D66",
-    blk: "#18264A", blkEdge: "#2E4272", off: "#233560", accent: "#4C7DF7", signal: "#4DDAE9", text: "#8193BB", textHi: "#E8EEFB",
+    blk: "#18264A", blkEdge: "#2E4272", off: "#233560", accent: "#4C7DF7", signal: "#4DDAE9", text: "#B8C6E6", textHi: "#FFFFFF",
     fSign: "#F07A6E", fReg: "#5FD39A", fExp: "#7FA2FF", fFrac: "#5E6E92",
   },
   dark: {
     subTop: "#172138", subL: "#0F172B", subR: "#0B1222", pad: "#34436A", wire: "rgba(140,160,205,.45)", shadow: "rgba(0,0,0,.55)",
     dieTop: "#111C36", dieL: "#0A1226", dieR: "#070D1C", dieEdge: "#3A4F84",
-    blk: "#192850", blkEdge: "#34497E", off: "#253866", accent: "#5B87FF", signal: "#4DDAE9", text: "#8396C0", textHi: "#F0F4FD",
+    blk: "#192850", blkEdge: "#34497E", off: "#253866", accent: "#5B87FF", signal: "#4DDAE9", text: "#BFCCEB", textHi: "#FFFFFF",
     fSign: "#F07A6E", fReg: "#5FD39A", fExp: "#7FA2FF", fFrac: "#5E6E92",
   },
 };
@@ -104,7 +104,8 @@ export function DieHero() {
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // render at 2x or more even on standard screens: slanted canvas text stays crisp when the browser scales it down
+      dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
       W = r.width; H = r.height;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
@@ -302,7 +303,7 @@ export function DieHero() {
           }
         }
         if (s >= 17) {
-          const size = Math.max(9, Math.min(13, s * 0.34));
+          const size = Math.max(11, Math.min(14, s * 0.38));
           const lx = b.id === "posit" ? b.x0 + 0.1 : b.x0 + 0.15;
           const ly = b.id === "posit" ? b.y0 - 0.12 : b.y1 - 0.12;
           if (b.id !== "posit") rectTop(b.x0, b.y1 - 0.62, b.x1, b.y1, zt + 0.002, mix(pal.blk, pal.dieTop, 0.4));

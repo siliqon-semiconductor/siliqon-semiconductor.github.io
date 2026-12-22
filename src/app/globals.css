@@ -32,6 +32,10 @@
   --accent-wash: light-dark(oklch(51.5% 0.205 265 / 0.08), oklch(62% 0.19 265 / 0.14));
   --signal: light-dark(oklch(62% 0.1 220), oklch(82% 0.12 205));
   --logo-accent: light-dark(#2350d9, #5b83ff);
+  --btn-bg: light-dark(oklch(51.5% 0.205 265), oklch(50% 0.2 265));
+  --btn-bg-hover: light-dark(oklch(46% 0.2 265), oklch(56% 0.19 265));
+  --btn-fg: oklch(100% 0 262);
+  --wave-mid: light-dark(oklch(50% 0.12 220), oklch(82% 0.12 205));
 
   /* posit field colours (distinct in hue and lightness for colour-blind safety) */
   --f-sign: light-dark(oklch(55% 0.2 25), oklch(72% 0.16 25));
@@ -172,8 +176,8 @@ main p:not(.tagline):not(.flag):not(.small):not(.role):not(.crumbs), main dd, fo
   transition: transform .7s var(--ease-out);
 }
 .btn:hover::after { transform: translateX(110%); }
-.btn-primary { background: var(--accent); color: var(--on-accent); }
-.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
+.btn-primary:hover { background: var(--btn-bg-hover); }
 .btn-ghost { background: var(--line-strong); color: var(--fg); }
 .btn-ghost::before {
   content: ""; position: absolute; inset: 1.5px; z-index: -2;
@@ -316,7 +320,24 @@ main p:not(.tagline):not(.flag):not(.small):not(.role):not(.crumbs), main dd, fo
 .hero h1 .line { white-space: nowrap; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.1em; }
-.hero h1 .line > span { display: block; animation: rise 1s var(--ease-out) both; animation-delay: calc(var(--i) * 90ms + 120ms); }
+.hero h1 .line > span {
+  display: block;
+  animation: rise 1s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 90ms + 120ms);
+}
+/* colour wave, only where gradient-clipped text is supported (otherwise the solid headline colour stays) */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero h1 .line > span {
+    background-image: linear-gradient(100deg, var(--fg) 0%, var(--fg) 32%, var(--accent-text) 44%, var(--wave-mid) 50%, var(--accent-text) 56%, var(--fg) 68%, var(--fg) 100%);
+    background-size: 200% 100%;
+    background-repeat: repeat-x;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: rise 1s var(--ease-out) both, hero-wave 9s linear infinite;
+    animation-delay: calc(var(--i) * 90ms + 120ms), calc(var(--i) * -0.45s + 1.4s);
+  }
+}
+@keyframes hero-wave { from { background-position: 0% 0; } to { background-position: 200% 0; } }
 .hero .lede, .hero-actions { animation: fade 1s var(--ease-out) both; animation-delay: 520ms; }
 @keyframes rise { from { transform: translateY(105%); } }
 @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
@@ -840,6 +861,7 @@ main p:not(.tagline):not(.flag):not(.small):not(.role):not(.crumbs), main dd, fo
 .flag .icon { width: 18px; height: 18px; }
 
 /* --- chain-of-trust illustration (isometric tower, one colour per layer: hue 265 → 205 in OKLCH) --- */
+.rot-auto-wrap { display: block; }
 .rot-art { --off-t: light-dark(oklch(97% 0.006 262), oklch(25% 0.03 264)); --off-l: light-dark(oklch(86% 0.015 262), oklch(20% 0.03 264)); --off-r: light-dark(oklch(80% 0.018 262), oklch(17% 0.03 264)); --off-p: light-dark(oklch(72% 0.02 262), oklch(40% 0.03 264)); }
 .rot-L1 { --hue: 268; } .rot-L2 { --hue: 256; } .rot-L3 { --hue: 240; } .rot-L4 { --hue: 222; } .rot-L5 { --hue: 205; }
 .rot-layer[class*="rot-L"] {
@@ -871,24 +893,32 @@ main p:not(.tagline):not(.flag):not(.small):not(.role):not(.crumbs), main dd, fo
 .rot-label.on .rot-check path { stroke: var(--on-accent); }
 .rot-text { font-family: var(--font); font-size: 15px; font-weight: 700; fill: var(--fg-3); transition: fill .4s; }
 .rot-label.on .rot-text { fill: var(--fg); }
-/* auto mode: verification climbs the tower, holds, then re-verifies */
-.in-view .rot-auto .rot-layer .rot-t { animation: rot-t 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-layer .rot-l { animation: rot-l 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-layer .rot-r { animation: rot-r 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-layer .rot-pat { animation: rot-p 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-layer .rot-pat-fill { animation: rot-pf 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-label .rot-check circle { animation: rot-chk 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-label .rot-check path { animation: rot-tick 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-label .rot-text { animation: rot-txt 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-base .rot-core { animation: rot-pulse 2.2s ease-in-out infinite; }
-@keyframes rot-t { 0%, 2%, 82%, 100% { fill: var(--off-t); stroke: var(--line-strong); } 8%, 72% { fill: var(--on-t); stroke: var(--on-p); } }
-@keyframes rot-l { 0%, 2%, 82%, 100% { fill: var(--off-l); } 8%, 72% { fill: var(--on-l); } }
-@keyframes rot-r { 0%, 2%, 82%, 100% { fill: var(--off-r); } 8%, 72% { fill: var(--on-r); } }
-@keyframes rot-p { 0%, 2%, 82%, 100% { stroke: var(--off-p); } 8%, 72% { stroke: var(--on-p); } }
-@keyframes rot-pf { 0%, 2%, 82%, 100% { fill: var(--off-p); } 8%, 72% { fill: var(--on-p); } }
-@keyframes rot-chk { 0%, 2%, 82%, 100% { fill: var(--bg); stroke: var(--line-strong); } 8%, 72% { fill: var(--accent); stroke: var(--accent); } }
-@keyframes rot-tick { 0%, 2%, 82%, 100% { stroke: transparent; } 8%, 72% { stroke: var(--on-accent); } }
-@keyframes rot-txt { 0%, 2%, 82%, 100% { fill: var(--fg-3); } 8%, 72% { fill: var(--fg); } }
+/* highlight animations: run each time a layer becomes verified (RotChain on scroll, RotAuto on its loop) */
+.rot-thick { stroke-width: 2.6; }
+.rot-track { stroke-width: 6; opacity: .35; }
+.rot-pat-line { fill: none; stroke: var(--off-p); stroke-width: 6; stroke-linecap: round; stroke-dasharray: .68 1; transition: stroke .5s; }
+.rot-layer.on .rot-pat-line { stroke: var(--on-p); }
+.rot-win { stroke-width: 1.4; }
+.rot-app-hi { fill: var(--off-p); transition: fill .5s; }
+.rot-layer.on .rot-app-hi { fill: #FFFFFF; }
+.rot-key { fill: #DCE6FF; }
+.m-pop, .m-open, .m-bit { transform-box: fill-box; transform-origin: center; }
+.rot-layer.on { animation: rot-lift .9s var(--ease-out); }
+.rot-layer.on .m-pop { animation: m-pop .55s var(--ease-out) both; animation-delay: calc(var(--d, 0) * 70ms + 180ms); }
+.rot-layer.on .m-open { animation: m-open .6s var(--ease-out) both; animation-delay: calc(var(--d, 0) * 160ms + 150ms); }
+.rot-layer.on .m-bit { animation: m-bit .35s steps(2) both; animation-delay: calc(var(--d, 0) * 45ms + 120ms); }
+.rot-layer.on .m-draw { stroke-dasharray: 1; animation: m-draw .9s var(--ease-io) both; animation-delay: calc(var(--d, 0) * 90ms + 150ms); }
+.rot-layer.on .m-fill { animation: m-fill 1.1s var(--ease-io) both; animation-delay: 250ms; }
+.rot-layer.on .m-shackle { animation: m-click .7s var(--ease-out) both; animation-delay: 850ms; }
+.rot-label.on .rot-check { animation: m-pop .45s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+@keyframes rot-lift { 0% { transform: translateY(0); } 35% { transform: translateY(-8px); } 100% { transform: translateY(0); } }
+@keyframes m-pop { from { transform: scale(0); opacity: 0; } 70% { transform: scale(1.15); } }
+@keyframes m-open { from { transform: scale(.55) translateY(6px); opacity: 0; } }
+@keyframes m-bit { from { opacity: .15; } }
+@keyframes m-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes m-fill { from { stroke-dasharray: 0 1; } to { stroke-dasharray: .68 1; } }
+@keyframes m-click { 0% { transform: translateY(-4px); } 60% { transform: translateY(1px); } 100% { transform: translateY(0); } }
+.in-view .rot-base.on .rot-core { animation: rot-pulse 2.2s ease-in-out infinite; }
 @keyframes rot-pulse { 50% { fill: color-mix(in oklch, #5B83FF 75%, #111C36); } }
 
 /* --- root of trust page --- */
