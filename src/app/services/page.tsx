@@ -2,45 +2,46 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cta } from "@/components/Blocks";
 import { Icon, type IconName } from "@/components/Icons";
+import { ServiceArt } from "@/components/ServiceArt";
 
 export const metadata: Metadata = {
   title: "Services",
   description: "Hardware security consulting, custom IP development, RTL design and verification, SoC integration, post-quantum migration and training.",
 };
 
-const services: { id: string; icon: IconName; title: string; text: string; items: string[]; size: string }[] = [
+const services: { id: "consulting" | "custom" | "design" | "integration" | "pqc" | "training"; icon: IconName; title: string; text: string; items: string[] }[] = [
   {
-    id: "consulting", icon: "compass", size: "wide",
+    id: "consulting", icon: "compass",
     title: "Security architecture consulting",
     text: "Define what your system must protect, against whom, and how the hardware should do it, before a single line of RTL exists.",
     items: ["Threat modelling and security requirements", "Root-of-trust and secure boot architecture", "Balancing protection against power, area and cost"],
   },
   {
-    id: "custom", icon: "cube", size: "tall",
+    id: "custom", icon: "cube",
     title: "Custom IP development",
     text: "Bespoke hardware where off-the-shelf cores fall short, including proprietary or non-public algorithms implemented entirely in digital logic.",
     items: ["Custom cryptographic cores", "Domain-specific accelerators", "Number-format and datapath exploration"],
   },
   {
-    id: "design", icon: "code", size: "",
+    id: "design", icon: "code",
     title: "RTL design and verification",
     text: "Extra design capacity for FPGA and ASIC programmes, delivered to your coding standards.",
     items: ["Interfaces, protocols and controllers", "Constrained-random and formal verification"],
   },
   {
-    id: "integration", icon: "layers", size: "",
+    id: "integration", icon: "layers",
     title: "SoC integration and prototyping",
     text: "Bring Siliqon or third-party IP into your system and prove it on hardware early.",
     items: ["Subsystem integration and bring-up", "FPGA prototyping with real workloads"],
   },
   {
-    id: "pqc", icon: "atom", size: "",
+    id: "pqc", icon: "atom",
     title: "Post-quantum migration",
     text: "A practical roadmap from today's public-key cryptography to quantum-resistant designs.",
     items: ["Cryptographic inventory and risk review", "Hybrid and crypto-agile architectures"],
   },
   {
-    id: "training", icon: "learn", size: "",
+    id: "training", icon: "learn",
     title: "Training",
     text: "Workshops that give engineering teams a working command of hardware security.",
     items: ["Applied cryptography for hardware engineers", "Secure design and side-channel awareness"],
@@ -79,10 +80,10 @@ export default function ServicesPage() {
       </section>
 
       <section className="section" aria-label="Services">
-        <div className="wrap bento">
+        <div className="wrap svc-grid">
           {services.map((s) => (
-            <article id={s.id} key={s.id} className={`bento-tile ${s.size}`}>
-              <span className="bento-icon"><Icon name={s.icon} /></span>
+            <article id={s.id} key={s.id} className="svc-card">
+              <div className="svc-art"><ServiceArt name={s.id} /></div>
               <h2 className="h3">{s.title}</h2>
               <p>{s.text}</p>
               <ul>{s.items.map((i) => <li key={i}>{i}</li>)}</ul>

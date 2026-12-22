@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ServiceArt } from "@/components/ServiceArt";
 import { Icon, type IconName } from "@/components/Icons";
 
 export const metadata: Metadata = {
@@ -14,13 +15,13 @@ const reasons: { icon: IconName; title: string; text: string }[] = [
   { icon: "globe", title: "Global reach", text: "Engineered in India for semiconductor companies around the world." },
 ];
 
-const disciplines: { icon: IconName; name: string; text: string }[] = [
-  { icon: "code", name: "Digital design", text: "Micro-architecture and synthesizable RTL for security and compute IP." },
-  { icon: "radar", name: "Design verification", text: "Testbenches, coverage closure and formal methods." },
-  { icon: "lock", name: "Hardware security", text: "Cryptographic engines, roots of trust and side-channel resilience." },
-  { icon: "chip", name: "Computer architecture", text: "Accelerators, RISC-V cores and number formats." },
-  { icon: "layers", name: "FPGA prototyping", text: "Bring-up, validation and demonstration platforms." },
-  { icon: "boot", name: "Firmware", text: "Boot code and drivers that sit closest to the silicon." },
+const disciplines: { icon: IconName; art: "d-design" | "d-verify" | "d-security" | "d-arch" | "d-fpga" | "d-firmware"; name: string; text: string }[] = [
+  { icon: "code", art: "d-design", name: "Digital design", text: "Micro-architecture and synthesizable RTL for security and compute IP." },
+  { icon: "radar", art: "d-verify", name: "Design verification", text: "Testbenches, coverage closure and formal methods." },
+  { icon: "lock", art: "d-security", name: "Hardware security", text: "Cryptographic engines, roots of trust and side-channel resilience." },
+  { icon: "chip", art: "d-arch", name: "Computer architecture", text: "Accelerators, RISC-V cores and number formats." },
+  { icon: "layers", art: "d-fpga", name: "FPGA prototyping", text: "Bring-up, validation and demonstration platforms." },
+  { icon: "boot", art: "d-firmware", name: "Firmware", text: "Boot code and drivers that sit closest to the silicon." },
 ];
 
 const internships = [
@@ -70,7 +71,7 @@ export default function CareersPage() {
       </section>
 
       <section className="section section-tint" aria-labelledby="disc-title">
-        <div className="wrap split">
+        <div className="wrap">
           <div className="section-head">
             <h2 id="disc-title" className="h2"><span className="slash" aria-hidden="true" />Disciplines</h2>
             <p className="lede">The areas of expertise at the heart of our work.</p>
@@ -78,7 +79,7 @@ export default function CareersPage() {
           <ul className="disciplines">
             {disciplines.map((d) => (
               <li key={d.name}>
-                <span className="disc-icon"><Icon name={d.icon} /></span>
+                <div className="disc-art"><ServiceArt name={d.art} /></div>
                 <div>
                   <h3>{d.name}</h3>
                   <p>{d.text}</p>

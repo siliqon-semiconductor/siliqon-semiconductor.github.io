@@ -43,6 +43,7 @@
   .rot-chip-r { fill: #070D1C; }
   .rot-chip-edge { stroke: #3A4F84; }
   .rot-pin { fill: #8C9ABB; }
+  .cursor-glow { background: radial-gradient(closest-side, oklch(51.5% 0.205 265 / .06), transparent); }
   :root[data-theme="dark"] { --bg: oklch(15.5% 0.03 264); }
   :root[data-theme="dark"] { --surface: oklch(19.5% 0.035 264); }
   :root[data-theme="dark"] { --sunken: oklch(12.5% 0.025 264); }
@@ -86,4 +87,5 @@
   :root[data-theme="dark"] .rot-chip-r { fill: #101A3B; }
   :root[data-theme="dark"] .rot-chip-edge { stroke: #4A68B8; }
   :root[data-theme="dark"] .rot-pin { fill: #3A4F84; }
+  :root[data-theme="dark"] .cursor-glow { background: radial-gradient(closest-side, oklch(62% 0.19 265 / .11), transparent); }
 }
