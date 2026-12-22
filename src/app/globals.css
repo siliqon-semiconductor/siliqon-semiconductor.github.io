@@ -839,42 +839,57 @@ main p:not(.tagline):not(.flag):not(.small):not(.role):not(.crumbs), main dd, fo
 .flag { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent-text); font-size: var(--step--1); }
 .flag .icon { width: 18px; height: 18px; }
 
-/* --- chain-of-trust illustration (stepped tower) --- */
+/* --- chain-of-trust illustration (isometric tower, one colour per layer: hue 265 → 205 in OKLCH) --- */
+.rot-art { --off-t: light-dark(oklch(97% 0.006 262), oklch(25% 0.03 264)); --off-l: light-dark(oklch(86% 0.015 262), oklch(20% 0.03 264)); --off-r: light-dark(oklch(80% 0.018 262), oklch(17% 0.03 264)); --off-p: light-dark(oklch(72% 0.02 262), oklch(40% 0.03 264)); }
+.rot-L1 { --hue: 268; } .rot-L2 { --hue: 256; } .rot-L3 { --hue: 240; } .rot-L4 { --hue: 222; } .rot-L5 { --hue: 205; }
+.rot-layer[class*="rot-L"] {
+  --on-t: oklch(62% 0.15 var(--hue)); --on-l: oklch(48% 0.14 var(--hue)); --on-r: oklch(40% 0.12 var(--hue)); --on-p: oklch(93% 0.05 var(--hue));
+}
+.rot-t { fill: var(--off-t); stroke: var(--line-strong); stroke-width: 1; transition: fill .5s, stroke .5s; }
+.rot-l { fill: var(--off-l); transition: fill .5s; }
+.rot-r { fill: var(--off-r); transition: fill .5s; }
+.rot-pat { fill: none; stroke: var(--off-p); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .5s; }
+.rot-pat-fill { fill: var(--off-p); transition: fill .5s; }
+.rot-layer.on .rot-t { fill: var(--on-t); stroke: var(--on-p); }
+.rot-layer.on .rot-l { fill: var(--on-l); }
+.rot-layer.on .rot-r { fill: var(--on-r); }
+.rot-layer.on .rot-pat { stroke: var(--on-p); }
+.rot-layer.on .rot-pat-fill { fill: var(--on-p); }
+.rot-chip { fill: light-dark(#111C36, #1C2C57); } .rot-chip-l { fill: light-dark(#0A1226, #15214A); } .rot-chip-r { fill: light-dark(#070D1C, #101A3B); }
+.rot-chip-edge { stroke: light-dark(#3A4F84, #4A68B8); stroke-width: 1.2; transition: stroke .4s; }
+.rot-base.on .rot-chip-edge { stroke: #5B83FF; }
 .rot-pin { fill: light-dark(#8C9ABB, #3A4F84); }
-.rot-chip { fill: #111C36; stroke: #3A4F84; stroke-width: 1.5; transition: stroke .4s; }
-.rot-base.on .rot-chip { stroke: #5B83FF; }
-.rot-core { fill: color-mix(in oklch, #5B83FF 35%, #111C36); stroke: #5B83FF; stroke-width: 1.4; }
-.rot-core-icon { fill: none; stroke: #DCE6FF; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.rot-card { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; transition: fill .45s, stroke .45s; }
-.rot-layer.on .rot-card { fill: color-mix(in oklch, var(--accent) 9%, var(--surface)); stroke: var(--accent); }
-.rot-icon-bg { fill: var(--accent-wash); }
-.rot-icon { fill: none; stroke: var(--accent-text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.rot-name { font-family: var(--font); font-size: 16px; font-weight: 700; fill: var(--fg); }
-.rot-role { font-family: var(--font); font-size: 12.5px; fill: var(--fg-2); }
-.rot-name-inv { fill: #EEF2FA; font-size: 18px; }
-.rot-role-inv { fill: #B9C6E4; font-size: 13px; }
-.rot-check circle { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
-.rot-base .rot-check circle { fill: #111C36; stroke: #3A4F84; }
-.rot-check path { fill: none; stroke: transparent; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
-.rot-layer.on .rot-check circle { fill: var(--accent); stroke: var(--accent); }
-.rot-layer.on .rot-check path { stroke: var(--on-accent); }
-.rot-link line { stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 3 5; transition: stroke .4s; }
-.rot-link path { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
-.rot-link.on line, .rot-link.on path { stroke: var(--accent); }
-.in-view .rot-link.on line { animation: flow 1s linear infinite reverse; }
+.rot-core { fill: color-mix(in oklch, #5B83FF 45%, #111C36); stroke: #8DB0FF; stroke-width: 1.2; }
+.rot-ring { fill: none; stroke: #5B83FF; stroke-width: 1.2; stroke-dasharray: 4 5; }
+.rot-beam { stroke: var(--line-strong); stroke-width: 2.2; stroke-dasharray: 3 5; transition: stroke .4s; }
+.rot-beam.on { stroke: var(--signal); }
+.in-view .rot-beam.on { animation: flow 1s linear infinite reverse; }
+.rot-leader { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 4; }
+.rot-check circle { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.4; transition: fill .4s, stroke .4s; }
+.rot-check path { fill: none; stroke: transparent; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
+.rot-label.on .rot-check circle { fill: var(--accent); stroke: var(--accent); }
+.rot-label.on .rot-check path { stroke: var(--on-accent); }
+.rot-text { font-family: var(--font); font-size: 15px; font-weight: 700; fill: var(--fg-3); transition: fill .4s; }
+.rot-label.on .rot-text { fill: var(--fg); }
 /* auto mode: verification climbs the tower, holds, then re-verifies */
-.in-view .rot-auto .rot-layer .rot-card { animation: rot-card 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-layer .rot-check circle { animation: rot-chk 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-base .rot-check circle { animation-name: rot-chk-base; }
-.in-view .rot-auto .rot-layer .rot-check path { animation: rot-tick 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-link line, .in-view .rot-auto .rot-link path { animation: rot-lnk 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms - 250ms); }
+.in-view .rot-auto .rot-layer .rot-t { animation: rot-t 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
+.in-view .rot-auto .rot-layer .rot-l { animation: rot-l 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
+.in-view .rot-auto .rot-layer .rot-r { animation: rot-r 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
+.in-view .rot-auto .rot-layer .rot-pat { animation: rot-p 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
+.in-view .rot-auto .rot-layer .rot-pat-fill { animation: rot-pf 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
+.in-view .rot-auto .rot-label .rot-check circle { animation: rot-chk 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
+.in-view .rot-auto .rot-label .rot-check path { animation: rot-tick 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
+.in-view .rot-auto .rot-label .rot-text { animation: rot-txt 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
 .in-view .rot-auto .rot-base .rot-core { animation: rot-pulse 2.2s ease-in-out infinite; }
-@keyframes rot-card { 0%, 2% { fill: var(--surface); stroke: var(--line-strong); } 8%, 72% { fill: color-mix(in oklch, var(--accent) 9%, var(--surface)); stroke: var(--accent); } 82%, 100% { fill: var(--surface); stroke: var(--line-strong); } }
-@keyframes rot-chk { 0%, 2% { fill: var(--surface); stroke: var(--line-strong); } 8%, 72% { fill: var(--accent); stroke: var(--accent); } 82%, 100% { fill: var(--surface); stroke: var(--line-strong); } }
-@keyframes rot-chk-base { 0%, 2% { fill: #111C36; stroke: #3A4F84; } 8%, 72% { fill: var(--accent); stroke: var(--accent); } 82%, 100% { fill: #111C36; stroke: #3A4F84; } }
-@keyframes rot-tick { 0%, 2% { stroke: transparent; } 8%, 72% { stroke: var(--on-accent); } 82%, 100% { stroke: transparent; } }
-@keyframes rot-lnk { 0%, 2% { stroke: var(--line-strong); } 8%, 72% { stroke: var(--accent); } 82%, 100% { stroke: var(--line-strong); } }
-@keyframes rot-pulse { 50% { fill: color-mix(in oklch, #5B83FF 60%, #111C36); } }
+@keyframes rot-t { 0%, 2%, 82%, 100% { fill: var(--off-t); stroke: var(--line-strong); } 8%, 72% { fill: var(--on-t); stroke: var(--on-p); } }
+@keyframes rot-l { 0%, 2%, 82%, 100% { fill: var(--off-l); } 8%, 72% { fill: var(--on-l); } }
+@keyframes rot-r { 0%, 2%, 82%, 100% { fill: var(--off-r); } 8%, 72% { fill: var(--on-r); } }
+@keyframes rot-p { 0%, 2%, 82%, 100% { stroke: var(--off-p); } 8%, 72% { stroke: var(--on-p); } }
+@keyframes rot-pf { 0%, 2%, 82%, 100% { fill: var(--off-p); } 8%, 72% { fill: var(--on-p); } }
+@keyframes rot-chk { 0%, 2%, 82%, 100% { fill: var(--bg); stroke: var(--line-strong); } 8%, 72% { fill: var(--accent); stroke: var(--accent); } }
+@keyframes rot-tick { 0%, 2%, 82%, 100% { stroke: transparent; } 8%, 72% { stroke: var(--on-accent); } }
+@keyframes rot-txt { 0%, 2%, 82%, 100% { fill: var(--fg-3); } 8%, 72% { fill: var(--fg); } }
+@keyframes rot-pulse { 50% { fill: color-mix(in oklch, #5B83FF 75%, #111C36); } }
 
 /* --- root of trust page --- */
 .rot-hero { padding: calc(var(--nav-h) + clamp(40px, 6vw, 88px)) 0 clamp(40px, 6vw, 80px); border-bottom: 1px solid var(--line); }

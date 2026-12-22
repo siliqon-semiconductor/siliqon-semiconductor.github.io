@@ -31,6 +31,14 @@
   .art-glow-0 { stop-color: oklch(51.5% 0.205 265 / .10); }
   .cta { --cta-bg: oklch(20.5% 0.045 264); }
   .cta { --cta-fg-2: oklch(80% 0.022 262); }
+  .rot-art { --off-t: oklch(97% 0.006 262); }
+  .rot-art { --off-l: oklch(86% 0.015 262); }
+  .rot-art { --off-r: oklch(80% 0.018 262); }
+  .rot-art { --off-p: oklch(72% 0.02 262); }
+  .rot-chip { fill: #111C36; }
+  .rot-chip-l { fill: #0A1226; }
+  .rot-chip-r { fill: #070D1C; }
+  .rot-chip-edge { stroke: #3A4F84; }
   .rot-pin { fill: #8C9ABB; }
   :root[data-theme="dark"] { --bg: oklch(15.5% 0.03 264); }
   :root[data-theme="dark"] { --surface: oklch(19.5% 0.035 264); }
@@ -63,5 +71,13 @@
   :root[data-theme="dark"] .art-glow-0 { stop-color: oklch(62% 0.19 265 / .24); }
   :root[data-theme="dark"] .cta { --cta-bg: oklch(24% 0.09 265); }
   :root[data-theme="dark"] .cta { --cta-fg-2: oklch(84% 0.03 262); }
+  :root[data-theme="dark"] .rot-art { --off-t: oklch(25% 0.03 264); }
+  :root[data-theme="dark"] .rot-art { --off-l: oklch(20% 0.03 264); }
+  :root[data-theme="dark"] .rot-art { --off-r: oklch(17% 0.03 264); }
+  :root[data-theme="dark"] .rot-art { --off-p: oklch(40% 0.03 264); }
+  :root[data-theme="dark"] .rot-chip { fill: #1C2C57; }
+  :root[data-theme="dark"] .rot-chip-l { fill: #15214A; }
+  :root[data-theme="dark"] .rot-chip-r { fill: #101A3B; }
+  :root[data-theme="dark"] .rot-chip-edge { stroke: #4A68B8; }
   :root[data-theme="dark"] .rot-pin { fill: #3A4F84; }
 }

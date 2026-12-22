@@ -27,7 +27,7 @@ export function Nav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
+  const current = (href: string) => ((href === "/" ? path === "/" : path.startsWith(href)) ? "page" : undefined);
 
   return (
     <>

@@ -25,7 +25,7 @@ export function Footer() {
           <div>
             <h2>Company</h2>
             <ul>
-              {nav.filter((n) => n.href !== "/products/").map((n) => (
+              {nav.filter((n) => n.href !== "/products/" && n.href !== "/").map((n) => (
                 <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
               ))}
               <li><Link href="/engineering/">Engineering</Link></li>
