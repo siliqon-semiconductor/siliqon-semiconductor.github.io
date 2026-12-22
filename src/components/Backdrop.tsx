@@ -260,7 +260,65 @@ const broadcast: Scene = ({ c, W, H, t, p, pal }) => {
   c.fillStyle = rgba(pal.a, pal.line); c.beginPath(); c.arc(cx, cy, 4, 0, TAU); c.fill();
 };
 
+/** Root of trust: nested security boundaries (chamfered squares) that turn and tighten as you scroll. */
+const vault: Scene = ({ c, W, H, t, p, pal }) => {
+  const cx = W * 0.72, cy = H * (0.42 + 0.2 * p);
+  const base = Math.min(W, H) * 0.09;
+  for (let k = 0; k < 9; k++) {
+    const r = base * (1 + k * 0.62) * (1 - 0.18 * p);
+    const rot = (k % 2 ? 1 : -1) * (t * 0.02 + p * 0.5) + k * 0.12;
+    const cut = r * 0.28;
+    c.save(); c.translate(cx, cy); c.rotate(rot);
+    c.beginPath();
+    c.moveTo(-r + cut * 1.732, -r); c.lineTo(r, -r); c.lineTo(r, r - cut); c.lineTo(r - cut * 1.732, r); c.lineTo(-r, r); c.lineTo(-r, -r + cut);
+    c.closePath();
+    const glow = 0.5 + 0.5 * Math.sin(t * 0.8 - k * 0.7);
+    c.strokeStyle = rgba(k === 0 ? pal.s : pal.a, pal.line * (0.45 + 0.55 * glow) * (1 - k / 11));
+    c.lineWidth = k === 0 ? 2 : 1.2; c.stroke();
+    if (k === 0) { c.fillStyle = rgba(pal.a, pal.fill * 0.9); c.fill(); }
+    c.restore();
+  }
+};
+
+/** Services: a constellation of nodes whose links re-form as you scroll. */
+const constellation: Scene = ({ c, W, H, t, p, pal, seed }) => {
+  const pts = seed.pts.slice(0, 34).map((r, i) => [
+    r[0] * W + Math.sin(t * 0.15 + i) * 14,
+    ((r[1] * 1.3 - p * 0.35 * (0.5 + r[2])) % 1.3 + 1.3) % 1.3 * H - H * 0.15 + Math.cos(t * 0.12 + i) * 12,
+  ]);
+  const reach = Math.min(W, H) * (0.16 + 0.1 * Math.sin(p * Math.PI));
+  c.lineWidth = 1;
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+    if (d < reach) {
+      c.strokeStyle = rgba(pal.a, pal.line * 0.8 * (1 - d / reach));
+      c.beginPath(); c.moveTo(pts[i][0], pts[i][1]); c.lineTo(pts[j][0], pts[j][1]); c.stroke();
+    }
+  }
+  pts.forEach(([x, y], i) => {
+    c.fillStyle = rgba(i % 5 === 0 ? pal.s : pal.a, pal.line * 1.1);
+    c.beginPath(); c.arc(x, y, i % 5 === 0 ? 3.2 : 2.2, 0, TAU); c.fill();
+  });
+};
+
+/** Careers: sparks rising, faster as you scroll. */
+const sparks: Scene = ({ c, W, H, t, p, v, pal, seed }) => {
+  seed.pts.forEach((r, i) => {
+    const speed = 14 + r[2] * 40;
+    const y = H - ((((r[1] * (H + 80)) + t * speed * (1 + Math.min(2, Math.abs(v) * 0.01)) + p * H * 0.6 * r[3]) % (H + 80)) + (H + 80)) % (H + 80) + 40;
+    const x = r[0] * W + Math.sin(t * 0.5 + i) * 18;
+    const len = 10 + r[3] * 28;
+    const g = c.createLinearGradient(x, y, x, y + len);
+    g.addColorStop(0, rgba(i % 4 === 0 ? pal.s : pal.a, pal.line * 1.1)); g.addColorStop(1, rgba(pal.a, 0));
+    c.strokeStyle = g; c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + len); c.stroke();
+  });
+};
+
 const SCENES: Record<string, Scene> = {
+  "/products/root-of-trust/": vault,
+  "/services/": constellation,
+  "/careers/": sparks,
   "/": wafer,
   "/products/": lattice,
   "/products/llm-accelerator/": neural,

@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { DieHero } from "@/components/DieHero";
+import { Icon, type IconName } from "@/components/Icons";
+import { RotArt } from "@/components/Illustrations";
 import { ProductVisual } from "@/components/Specimens";
 import { Arrow, Cta, Steps, Team } from "@/components/Blocks";
-import { limits, products, productBySlug } from "@/data/site";
+import { industries, limits, products, productBySlug } from "@/data/site";
 
 const tileClass: Record<string, string> = {
+  "root-of-trust": "tile tile-rot",
   "llm-accelerator": "tile tile-llm",
   "risc-v": "tile tile-rv",
   posit: "tile tile-posit",
@@ -30,8 +33,8 @@ export default function Home() {
               ))}
             </p>
             <p className="lede">
-              Siliqon Semiconductors develops licensable IP cores for LLM acceleration, RISC-V processing, posit computing
-              and post-quantum cryptography, enabling faster, more efficient SoCs that are secure by design.
+              Siliqon Semiconductors develops licensable IP cores for hardware roots of trust, post-quantum cryptography, LLM
+              acceleration, RISC-V processing and posit computing, enabling efficient SoCs that are secure by design.
             </p>
             <div className="hero-actions">
               <Link href="/products/" className="btn btn-primary">Explore IP portfolio</Link>
@@ -47,7 +50,7 @@ export default function Home() {
           <div className="limits-head">
             <h2 id="limits-title" className="h2"><span className="slash" aria-hidden="true" />Industry challenges</h2>
             <p className="lede">
-              Modern computing faces four fundamental constraints. Each Siliqon IP family is designed to address one of them.
+              Modern computing faces five fundamental constraints. Each Siliqon IP family is designed to address one of them.
             </p>
           </div>
           <ol className="limit-list">
@@ -65,6 +68,24 @@ export default function Home() {
               );
             })}
           </ol>
+        </div>
+      </section>
+
+      <section className="section flagship" aria-labelledby="flag-title">
+        <div className="wrap flagship-grid">
+          <div className="flagship-art"><RotArt /></div>
+          <div className="flagship-copy">
+            <p className="flag"><Icon name="shield" /> Flagship IP</p>
+            <h2 id="flag-title" className="h2">Hardware root of trust</h2>
+            <p className="lede">
+              The immutable anchor of a secure SoC. Secure boot, device identity and key protection, in an isolated core that is
+              ready for post-quantum cryptography.
+            </p>
+            <p className="body">Developed under the technical leadership of our CTO, whose doctoral research focused on this field.</p>
+            <div className="hero-actions">
+              <Link href="/products/root-of-trust/" className="btn btn-primary">Explore the root of trust</Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -99,20 +120,39 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="process-title">
+      <section className="section" aria-labelledby="ind-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="ind-title" className="h2"><span className="slash" aria-hidden="true" />Target industries</h2>
+            <p className="lede">Markets where trusted, efficient chips matter most, and for which Siliqon IP is being designed.</p>
+          </div>
+          <ul className="industries">
+            {industries.map((d) => (
+              <li key={d.name}>
+                <span className="ind-icon"><Icon name={d.icon as IconName} /></span>
+                <h3>{d.name}</h3>
+                <p>{d.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section-tint" aria-labelledby="process-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="process-title" className="h2"><span className="slash" aria-hidden="true" />Spec to silicon</h2>
             <p className="lede">A rigorous development methodology, from architecture through to SoC integration.</p>
           </div>
           <Steps />
-          <p style={{ marginTop: 40 }}>
+          <p className="link-row">
             <Link className="link" href="/engineering/">Our engineering approach</Link>
+            <Link className="link" href="/services/">Engineering services</Link>
           </p>
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="team-title">
+      <section className="section" aria-labelledby="team-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="team-title" className="h2"><span className="slash" aria-hidden="true" />Our team</h2>

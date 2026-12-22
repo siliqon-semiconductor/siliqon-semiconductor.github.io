@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cta, PageHead } from "@/components/Blocks";
 import { ProductVisual } from "@/components/Specimens";
+import { PqcExtras } from "@/components/PqcExtras";
 import { productBySlug, products } from "@/data/site";
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  // the root of trust has its own dedicated page at /products/root-of-trust/
+  return products.filter((p) => p.slug !== "root-of-trust").map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -54,6 +56,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+
+      {p.slug === "post-quantum" ? <PqcExtras /> : null}
 
       <section className="section">
         <div className="wrap">

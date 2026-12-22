@@ -9,6 +9,9 @@ const SELECTOR = [
   ".section-head", ".limits-head", ".limit", ".tile", ".product-row", ".step", ".person",
   ".feature", ".cols-2 article", ".pd-hero > *", ".split > *", ".nda", ".cta-in", ".custom-band",
   ".next-links a", ".tags", ".specimen",
+  ".cap", ".bento-tile", ".model", ".flow li", ".reason", ".disciplines li", ".topic", ".region", ".industries li",
+  ".hndl", ".std", ".versus", ".faq", ".openings", ".soon", ".research", ".arch", ".flagship-art", ".flagship-copy", ".pair",
+  ".rot-hero-art", ".contact-art",
 ].join(",");
 
 export function ScrollFx() {

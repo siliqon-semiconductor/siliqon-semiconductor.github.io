@@ -17,12 +17,13 @@ export const site = {
 
 export const nav = [
   { label: "Products", href: "/products/" },
+  { label: "Services", href: "/services/" },
   { label: "Technology", href: "/technology/" },
-  { label: "Engineering", href: "/engineering/" },
   { label: "Company", href: "/about/" },
+  { label: "Careers", href: "/careers/" },
 ];
 
-export type ProductSlug = "llm-accelerator" | "risc-v" | "posit" | "post-quantum";
+export type ProductSlug = "root-of-trust" | "llm-accelerator" | "risc-v" | "posit" | "post-quantum";
 
 export type Product = {
   slug: ProductSlug;
@@ -36,6 +37,21 @@ export type Product = {
 };
 
 export const products: Product[] = [
+  {
+    slug: "root-of-trust",
+    name: "Hardware Root of Trust",
+    short: "Root of trust",
+    headline: "Trust that starts in silicon.",
+    summary: "An isolated hardware security core that anchors secure boot, device identity and key protection for every SoC.",
+    why: "Software can be patched, replaced or compromised. A hardware root of trust is the immutable anchor from which every later layer of a system inherits its security.",
+    capabilities: [
+      { title: "Secure and measured boot", text: "Each firmware stage is verified before it runs, from the first instruction onward." },
+      { title: "Device identity", text: "A unique, unclonable identity for attestation and authenticated communication." },
+      { title: "Key protection", text: "Secrets are generated, stored and used inside an isolated security domain." },
+      { title: "Post-quantum ready", text: "Classical and post-quantum algorithms, including hybrid operation." },
+    ],
+    applications: ["IoT and edge devices", "Space and defence systems", "Data centre hardware", "Industrial controllers"],
+  },
   {
     slug: "llm-accelerator",
     name: "LLM Accelerator IP",
@@ -86,19 +102,24 @@ export const products: Product[] = [
     name: "Post-Quantum Cryptography IP",
     short: "Post-quantum crypto",
     headline: "Security built for the post-quantum era.",
-    summary: "Hardware IP for quantum-resistant cryptography, aligned with the new NIST post-quantum standards.",
+    summary: "Hardware IP for quantum-resistant key establishment and digital signatures, targeting the NIST post-quantum standards.",
     why: "Encrypted data captured today can be decrypted once cryptographically relevant quantum computers emerge. Long-lifecycle devices require quantum-resistant security from day one.",
     capabilities: [
-      { title: "Standards-aligned", text: "Built around the post-quantum algorithms selected by NIST." },
-      { title: "Hardware acceleration", text: "Offloads compute-intensive cryptographic operations from the host processor." },
-      { title: "Secure by design", text: "Security considered from the architecture stage, not added at the end." },
-      { title: "Long-lifecycle protection", text: "Secures products designed to remain in the field for a decade or more." },
+      { title: "Key establishment", text: "ML-KEM encapsulation for establishing quantum-resistant session keys." },
+      { title: "Digital signatures", text: "ML-DSA for general authentication, with SLH-DSA for long-term firmware signing." },
+      { title: "Hybrid operation", text: "Post-quantum and classical schemes combined during the industry transition." },
+      { title: "Crypto-agility", text: "Architected to adopt future algorithms and parameter sets without redesign." },
     ],
     applications: ["Secure boot and firmware", "Hardware security modules", "Networking and telecom", "Automotive and IoT"],
   },
 ];
 
 export const limits: { title: string; text: string; slug: ProductSlug }[] = [
+  {
+    title: "The trust gap",
+    text: "Connected devices need an identity and a verified start. Software alone cannot provide an immutable anchor.",
+    slug: "root-of-trust",
+  },
   {
     title: "The memory wall",
     text: "AI inference is bound by data movement rather than arithmetic, leaving general-purpose processors underutilised.",
@@ -153,3 +174,13 @@ export const team: { name: string; initials: string; role: string; text: string;
 ];
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
+
+/** Target industries. These describe the markets Siliqon IP is designed for, not existing customers. */
+export const industries = [
+  { name: "Space and satellites", icon: "satellite", text: "Extended mission lifetimes demand protection that endures well beyond launch." },
+  { name: "Defence and aerospace", icon: "shield", text: "Mission-critical platforms rely on trusted hardware and protected links." },
+  { name: "Telecom and data centres", icon: "server", text: "High-throughput infrastructure needs strong security without added latency." },
+  { name: "Industrial automation", icon: "factory", text: "Connected production lines depend on authenticated machines and firmware." },
+  { name: "IoT and edge", icon: "chip", text: "Constrained devices need lightweight, efficient protection at scale." },
+  { name: "Robotics and physical AI", icon: "robot", text: "Autonomous systems must execute only verified code and models." },
+];

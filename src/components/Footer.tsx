@@ -12,7 +12,7 @@ export function Footer() {
             <Link href="/" className="footer-logo" aria-label="Siliqon Semiconductors, home">
               <LogoLockup />
             </Link>
-            <p>Silicon IP for AI acceleration, RISC-V processing, posit computing and post-quantum security.</p>
+            <p>Silicon IP for hardware trust, post-quantum security, AI acceleration, RISC-V processing and posit computing.</p>
           </div>
           <div>
             <h2>Products</h2>
@@ -28,6 +28,7 @@ export function Footer() {
               {nav.filter((n) => n.href !== "/products/").map((n) => (
                 <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
               ))}
+              <li><Link href="/engineering/">Engineering</Link></li>
               <li><Link href="/contact/">Contact</Link></li>
               {site.linkedin ? <li><a href={site.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a></li> : null}
             </ul>

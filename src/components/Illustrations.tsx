@@ -188,3 +188,61 @@ export function PqcArt({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+export const CHAIN = ["Hardware root of trust", "Boot ROM", "Bootloader", "Firmware", "Operating system", "Applications"];
+
+/** Chain of trust: each layer is verified by the one beneath it, anchored in the hardware root of trust.
+    `active` (0–6) lights layers up to that index for scroll-driven use; without it the chain verifies itself on a loop. */
+export function RotArt({ active, className = "" }: { active?: number; className?: string }) {
+  const { P, box, seg } = iso(25, 196, 300);
+  const zBase1 = 0.85;
+  const layerZ = (i: number) => zBase1 + 1.32 * i; // i = 1..5 for software layers
+  const top = layerZ(5) + 0.3;
+  const labelX = 372;
+  const mode = active === undefined ? "rot-auto" : "rot-driven";
+  return (
+    <svg viewBox="0 0 560 440" className={`art rot-art ${mode} ${className}`} role="img"
+      aria-label="Illustration of a verified start-up sequence: boot ROM, bootloader, firmware, operating system and applications, each checked in turn from a hardware root of trust.">
+      <defs>
+        <radialGradient id="rot-glow"><stop offset="0" className="art-glow-0" /><stop offset="1" className="art-glow-1" /></radialGradient>
+      </defs>
+      <ellipse cx={P(0, 0, 3)[0]} cy={P(0, 0, 3)[1]} rx="250" ry="210" fill="url(#rot-glow)" />
+      {/* silicon base with the security core */}
+      <g className={`rot-layer rot-base ${active === undefined || active >= 1 ? "on" : ""}`} style={{ ["--i" as string]: 0 }}>
+        <Box b={box(-3.4, -3.4, 3.4, 3.4, 0, zBase1)} cls={["art-chip", "art-chip-l", "art-chip-r"]} edge="art-edge" />
+        <polygon points={box(-1.15, -1.15, 1.15, 1.15, zBase1, zBase1).top} className="rot-core" />
+        <polygon points={box(-1.6, -1.6, 1.6, 1.6, zBase1, zBase1).top} className="rot-ring" />
+      </g>
+      {/* verification beam */}
+      <line {...seg([0, 0, zBase1], [0, 0, top])} className="rot-beam" />
+      {[1, 2, 3, 4, 5].map((i) => {
+        const z = layerZ(i);
+        const b = box(-3, -3, 3, 3, z, z + 0.3);
+        const on = active === undefined || active > i;
+        return (
+          <g key={i} className={`rot-layer ${on ? "on" : ""}`} style={{ ["--i" as string]: i }}>
+            <polygon points={b.right} className="rot-side" />
+            <polygon points={b.left} className="rot-side" />
+            <polygon points={b.top} className="rot-top" />
+          </g>
+        );
+      })}
+      {/* labels with verification marks */}
+      {CHAIN.map((name, i) => {
+        const z = i === 0 ? zBase1 * 0.5 : layerZ(i) + 0.15;
+        const [x0, y0] = P(i === 0 ? 3.4 : 3, i === 0 ? -3.4 : -3, z);
+        const on = active === undefined || active > i;
+        return (
+          <g key={name} className={`rot-label ${on ? "on" : ""}`} style={{ ["--i" as string]: i }}>
+            <line x1={x0 + 4} y1={y0} x2={labelX - 14} y2={y0} className="rot-leader" />
+            <g transform={`translate(${labelX - 4} ${y0})`} className="rot-check">
+              <circle r="7" />
+              <path d="M-3 0l2 2 4-4" />
+            </g>
+            <text x={labelX + 10} y={y0} dominantBaseline="central" className="rot-text">{name}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}

@@ -9,6 +9,12 @@ export const metadata: Metadata = {
 
 const directions = [
   {
+    title: "Hardware roots of trust",
+    text: "Every secure system needs an anchor that software cannot alter. Our flagship work builds that anchor directly into silicon, drawing on doctoral research in the field.",
+    href: "/products/root-of-trust/",
+    cta: "Hardware Root of Trust",
+  },
+  {
     title: "Efficient AI hardware",
     text: "AI workloads are increasingly constrained by energy and data movement. Siliqon designs accelerator architectures that maximise useful work per joule.",
     href: "/products/llm-accelerator/",
@@ -39,7 +45,7 @@ export default function TechnologyPage() {
     <>
       <PageHead
         title="Rethinking the compute stack"
-        lede="Siliqon's R&D focuses on four areas that will shape the next generation of computing: data movement, number representation, processor architecture and hardware security."
+        lede="Siliqon's R&D focuses on five areas that will shape the next generation of computing: hardware trust, data movement, number representation, processor architecture and quantum-safe security."
       />
       <section className="section">
         <div className="wrap">
@@ -59,9 +65,9 @@ export default function TechnologyPage() {
           <h2 className="h2"><span className="slash" aria-hidden="true" />An integrated IP platform</h2>
           <div className="prose">
             <p>
-              Each Siliqon IP family is available on its own and is designed to work as part of a single platform. A RISC-V
-              processor can host the AI accelerator, posit engines can serve either, and post-quantum security protects the
-              entire device.
+              Each Siliqon IP family is available on its own and is designed to work as part of a single platform. The root of
+              trust anchors the device, a RISC-V processor can host the AI accelerator, posit engines can serve either, and
+              post-quantum cryptography protects every link.
             </p>
             <p>Customers gain a single partner for a complete compute subsystem, with simplified integration and verification.</p>
           </div>

@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { products, type ProductSlug } from "@/data/site";
 
-type BlockId = ProductSlug | "sram";
+type BlockId = ProductSlug;
 type Block = { id: BlockId; x0: number; y0: number; x1: number; y1: number; label: string };
 
 const BLOCKS: Block[] = [
@@ -15,7 +15,7 @@ const BLOCKS: Block[] = [
   { id: "risc-v", x0: 0.9, y0: -4.6, x1: 4.6, y1: -0.9, label: "RISC-V" },
   { id: "posit", x0: 0.9, y0: -0.45, x1: 4.6, y1: 0.4, label: "Posit" },
   { id: "post-quantum", x0: -4.6, y0: 0.9, x1: 0.4, y1: 4.6, label: "Post-quantum" },
-  { id: "sram", x0: 0.9, y0: 0.9, x1: 4.6, y1: 4.6, label: "SRAM" },
+  { id: "root-of-trust", x0: 0.9, y0: 0.9, x1: 4.6, y1: 4.6, label: "Root of trust" },
 ];
 
 const C = Math.cos(Math.PI / 6);
@@ -285,15 +285,20 @@ export function DieHero() {
             ctx.fillStyle = c === stage + 1 && pw > 0.5 ? pal.signal : pal.text; ctx.fill();
           }
         } else {
-          const banks = 4, bw = (b.x1 - b.x0 - 0.15 * (banks + 1)) / banks;
-          const read = Math.floor(t * 3) % 12;
-          for (let k = 0; k < banks; k++) {
-            const x = b.x0 + 0.15 + k * (bw + 0.15);
-            for (let r = 0; r < 12; r++) {
-              const y = b.y0 + 0.2 + r * ((b.y1 - b.y0 - 0.4) / 12);
-              const on = r === read && k === Math.floor(t * 0.75) % banks ? pw : 0;
-              rectTop(x, y, x + bw, y + 0.16, zt, on ? mix(pal.off, pal.signal, on) : pal.off);
-            }
+          // root of trust: a guarded enclave. Boundary ring, a key register filling bit by bit, and a secure core.
+          const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
+          const m = 0.22;
+          poly([P(b.x0 + m, b.y0 + m, zt), P(b.x1 - m, b.y0 + m, zt), P(b.x1 - m, b.y1 - m, zt), P(b.x0 + m, b.y1 - m, zt)],
+            undefined, mix(pal.blkEdge, pal.accent, (0.45 + 0.55 * pulse) * pw), Math.max(1, s * 0.07));
+          const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2 - 0.25;
+          rectTop(cx - 0.75, cy - 0.75, cx + 0.75, cy + 0.75, zt, mix(pal.off, pal.accent, 0.35 * pw));
+          rectTop(cx - 0.35, cy - 0.35, cx + 0.35, cy + 0.35, zt + 0.001, mix(pal.off, pal.signal, (0.4 + 0.6 * pulse) * pw));
+          const bits = 16, filled = Math.floor(t * 6) % (bits + 6);
+          const bw = (b.x1 - b.x0 - 0.9) / bits;
+          for (let k = 0; k < bits; k++) {
+            const x = b.x0 + 0.45 + k * bw;
+            const on = k < filled ? pw : 0;
+            rectTop(x, cy + 1.05, x + bw * 0.7, cy + 1.35, zt, on ? mix(pal.off, pal.signal, on) : pal.off);
           }
         }
         if (s >= 17) {
@@ -377,7 +382,7 @@ export function DieHero() {
     };
     const onMove = (e: PointerEvent) => {
       const id = hit(e.clientX, e.clientY);
-      const clickable = id && id !== "sram";
+      const clickable = !!id;
       canvas.style.cursor = clickable ? "pointer" : "default";
       setActive(clickable ? id : null);
       if (!running) requestAnimationFrame(frame);
@@ -385,7 +390,7 @@ export function DieHero() {
     const onLeave = () => { setActive(null); if (!running) requestAnimationFrame(frame); };
     const onClick = (e: MouseEvent) => {
       const id = hit(e.clientX, e.clientY);
-      if (id && id !== "sram") router.push(`/products/${id}/`);
+      if (id) router.push(`/products/${id}/`);
     };
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", onLeave);
