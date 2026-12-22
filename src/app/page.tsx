@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DieHero } from "@/components/DieHero";
 import { Icon, type IconName } from "@/components/Icons";
+import { IndustryArt } from "@/components/IndustryArt";
 import { RotArt } from "@/components/Illustrations";
 import { ProductVisual } from "@/components/Specimens";
 import { Arrow, Cta, Steps, Team } from "@/components/Blocks";
@@ -129,7 +130,7 @@ export default function Home() {
           <ul className="industries">
             {industries.map((d) => (
               <li key={d.name}>
-                <span className="ind-icon"><Icon name={d.icon as IconName} /></span>
+                <div className="ind-art"><IndustryArt name={d.icon} /></div>
                 <h3>{d.name}</h3>
                 <p>{d.text}</p>
               </li>

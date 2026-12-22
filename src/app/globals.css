@@ -11,7 +11,7 @@
 
   /* surfaces */
   --bg: light-dark(oklch(98.2% 0.005 262), oklch(15.5% 0.03 264));
-  --surface: light-dark(oklch(100% 0 0), oklch(19.5% 0.035 264));
+  --surface: light-dark(oklch(100% 0 262), oklch(19.5% 0.035 264));
   --sunken: light-dark(oklch(95.8% 0.009 262), oklch(12.5% 0.025 264));
   --inverse: light-dark(oklch(20.5% 0.045 264), oklch(95.5% 0.012 262));
 
@@ -27,7 +27,7 @@
   /* brand */
   --accent: light-dark(oklch(51.5% 0.205 265), oklch(62% 0.19 265));
   --accent-hover: light-dark(oklch(46% 0.2 265), oklch(68% 0.15 265));
-  --on-accent: light-dark(oklch(100% 0 0), oklch(15.5% 0.03 264));
+  --on-accent: light-dark(oklch(100% 0 262), oklch(15.5% 0.03 264));
   --accent-text: light-dark(oklch(49% 0.2 265), oklch(74% 0.125 265));
   --accent-wash: light-dark(oklch(51.5% 0.205 265 / 0.08), oklch(62% 0.19 265 / 0.14));
   --signal: light-dark(oklch(62% 0.1 220), oklch(82% 0.12 205));
@@ -108,6 +108,16 @@ p { text-wrap: pretty; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- type ---------- */
+/* justified body text everywhere; TextFit.tsx keeps every last line at least half full */
+main p:not(.tagline):not(.flag):not(.small):not(.role):not(.crumbs), main dd, footer p {
+  text-align: justify; text-align-last: left; hyphens: manual; text-wrap: wrap;
+}
+/* narrow phone columns: allow hyphenation of long words only, so justified spacing stays even */
+@media (max-width: 599px) {
+  main p:not(.tagline):not(.flag):not(.small):not(.role):not(.crumbs), main dd, footer p {
+    hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 9 4 4;
+  }
+}
 .display {
   font-size: var(--step-5);
   line-height: 1.02;
@@ -119,7 +129,7 @@ p { text-wrap: pretty; }
   letter-spacing: -0.01em;
 }
 .h3 { font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.005em; }
-.lede { font-size: var(--step-1); line-height: 1.5; color: var(--fg-2); max-width: 44ch; }
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--fg-2); max-width: 54ch; }
 .body { color: var(--fg-2); max-width: 62ch; }
 .small { font-size: var(--step--1); color: var(--fg-3); }
 .mono { font-family: var(--mono); letter-spacing: 0.02em; }
@@ -293,7 +303,11 @@ p { text-wrap: pretty; }
   font-size: var(--step-1); font-weight: 700; color: var(--accent-text);
   animation: fade 1s var(--ease-out) both; animation-delay: 420ms;
 }
-.tagline { gap: 6px 26px; }
+.tagline { gap: 6px 26px; flex-wrap: nowrap; font-size: clamp(15px, calc((100cqi - 130px) / 27), 22px); }
+/* narrow text column: three phrases stacked as a deliberate list instead of a ragged wrap */
+@container (max-width: 560px) {
+  .tagline { flex-direction: column; align-items: flex-start; font-size: var(--step-1); }
+}
 .tagline span { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
 .tagline span::before {
   content: ""; width: 14px; height: 2px;
@@ -667,7 +681,7 @@ p { text-wrap: pretty; }
 .cta .h2 { max-width: 16ch; font-size: var(--step-5); line-height: 1.02; }
 .cta p { color: var(--cta-fg-2); max-width: 52ch; font-size: var(--step-1); }
 .cta .btn-primary { background: oklch(96% 0.01 262); color: oklch(20.5% 0.045 264); }
-.cta .btn-primary:hover { background: oklch(100% 0 0); }
+.cta .btn-primary:hover { background: oklch(100% 0 262); }
 .cta .btn-primary::after { background: linear-gradient(105deg, transparent 35%, oklch(51.5% 0.205 265 / .18) 50%, transparent 65%); }
 
 /* ---------- footer ---------- */
@@ -825,31 +839,42 @@ p { text-wrap: pretty; }
 .flag { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent-text); font-size: var(--step--1); }
 .flag .icon { width: 18px; height: 18px; }
 
-/* --- chain-of-trust illustration --- */
-.rot-core { fill: color-mix(in oklch, var(--accent) 55%, #111C36); }
-.rot-ring { fill: none; stroke: #5B83FF; stroke-width: 1.2; stroke-dasharray: 4 5; }
-.rot-beam { stroke: var(--signal); stroke-width: 2; stroke-dasharray: 3 6; opacity: .8; }
-.in-view .rot-beam { animation: flow 1s linear infinite reverse; }
-.rot-top { fill: color-mix(in oklch, var(--accent) 8%, transparent); stroke: var(--line-strong); stroke-width: 1; transition: fill .5s, stroke .5s; }
-.rot-side { fill: color-mix(in oklch, var(--accent) 16%, transparent); transition: fill .5s; }
-.rot-layer.on .rot-top { fill: color-mix(in oklch, var(--accent) 24%, transparent); stroke: var(--accent); }
-.rot-layer.on .rot-side { fill: color-mix(in oklch, var(--accent) 34%, transparent); }
-.rot-leader { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 4; }
-.rot-check circle { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.4; transition: fill .4s, stroke .4s; }
-.rot-check path { fill: none; stroke: transparent; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
-.rot-label.on .rot-check circle { fill: var(--accent); stroke: var(--accent); }
-.rot-label.on .rot-check path { stroke: var(--on-accent); }
-.rot-text { font-family: var(--font); font-size: 15px; font-weight: 700; fill: var(--fg-3); transition: fill .4s; }
-.rot-label.on .rot-text { fill: var(--fg); }
-/* auto mode: verification ripples upward, holds, then re-verifies */
-.in-view .rot-auto .rot-layer .rot-top { animation: rot-top 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-label .rot-check circle { animation: rot-chk 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-label .rot-check path { animation: rot-tick 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-.in-view .rot-auto .rot-label .rot-text { animation: rot-txt 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
-@keyframes rot-top { 0%, 2% { fill: color-mix(in oklch, var(--accent) 8%, transparent); stroke: var(--line-strong); } 8%, 72% { fill: color-mix(in oklch, var(--accent) 26%, transparent); stroke: var(--accent); } 82%, 100% { fill: color-mix(in oklch, var(--accent) 8%, transparent); stroke: var(--line-strong); } }
-@keyframes rot-chk { 0%, 2% { fill: var(--bg); stroke: var(--line-strong); } 8%, 72% { fill: var(--accent); stroke: var(--accent); } 82%, 100% { fill: var(--bg); stroke: var(--line-strong); } }
+/* --- chain-of-trust illustration (stepped tower) --- */
+.rot-pin { fill: light-dark(#8C9ABB, #3A4F84); }
+.rot-chip { fill: #111C36; stroke: #3A4F84; stroke-width: 1.5; transition: stroke .4s; }
+.rot-base.on .rot-chip { stroke: #5B83FF; }
+.rot-core { fill: color-mix(in oklch, #5B83FF 35%, #111C36); stroke: #5B83FF; stroke-width: 1.4; }
+.rot-core-icon { fill: none; stroke: #DCE6FF; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rot-card { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; transition: fill .45s, stroke .45s; }
+.rot-layer.on .rot-card { fill: color-mix(in oklch, var(--accent) 9%, var(--surface)); stroke: var(--accent); }
+.rot-icon-bg { fill: var(--accent-wash); }
+.rot-icon { fill: none; stroke: var(--accent-text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rot-name { font-family: var(--font); font-size: 16px; font-weight: 700; fill: var(--fg); }
+.rot-role { font-family: var(--font); font-size: 12.5px; fill: var(--fg-2); }
+.rot-name-inv { fill: #EEF2FA; font-size: 18px; }
+.rot-role-inv { fill: #B9C6E4; font-size: 13px; }
+.rot-check circle { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+.rot-base .rot-check circle { fill: #111C36; stroke: #3A4F84; }
+.rot-check path { fill: none; stroke: transparent; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
+.rot-layer.on .rot-check circle { fill: var(--accent); stroke: var(--accent); }
+.rot-layer.on .rot-check path { stroke: var(--on-accent); }
+.rot-link line { stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 3 5; transition: stroke .4s; }
+.rot-link path { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
+.rot-link.on line, .rot-link.on path { stroke: var(--accent); }
+.in-view .rot-link.on line { animation: flow 1s linear infinite reverse; }
+/* auto mode: verification climbs the tower, holds, then re-verifies */
+.in-view .rot-auto .rot-layer .rot-card { animation: rot-card 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
+.in-view .rot-auto .rot-layer .rot-check circle { animation: rot-chk 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
+.in-view .rot-auto .rot-base .rot-check circle { animation-name: rot-chk-base; }
+.in-view .rot-auto .rot-layer .rot-check path { animation: rot-tick 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms); }
+.in-view .rot-auto .rot-link line, .in-view .rot-auto .rot-link path { animation: rot-lnk 7s var(--ease-io) infinite; animation-delay: calc(var(--i) * 550ms - 250ms); }
+.in-view .rot-auto .rot-base .rot-core { animation: rot-pulse 2.2s ease-in-out infinite; }
+@keyframes rot-card { 0%, 2% { fill: var(--surface); stroke: var(--line-strong); } 8%, 72% { fill: color-mix(in oklch, var(--accent) 9%, var(--surface)); stroke: var(--accent); } 82%, 100% { fill: var(--surface); stroke: var(--line-strong); } }
+@keyframes rot-chk { 0%, 2% { fill: var(--surface); stroke: var(--line-strong); } 8%, 72% { fill: var(--accent); stroke: var(--accent); } 82%, 100% { fill: var(--surface); stroke: var(--line-strong); } }
+@keyframes rot-chk-base { 0%, 2% { fill: #111C36; stroke: #3A4F84; } 8%, 72% { fill: var(--accent); stroke: var(--accent); } 82%, 100% { fill: #111C36; stroke: #3A4F84; } }
 @keyframes rot-tick { 0%, 2% { stroke: transparent; } 8%, 72% { stroke: var(--on-accent); } 82%, 100% { stroke: transparent; } }
-@keyframes rot-txt { 0%, 2% { fill: var(--fg-3); } 8%, 72% { fill: var(--fg); } 82%, 100% { fill: var(--fg-3); } }
+@keyframes rot-lnk { 0%, 2% { stroke: var(--line-strong); } 8%, 72% { stroke: var(--accent); } 82%, 100% { stroke: var(--line-strong); } }
+@keyframes rot-pulse { 50% { fill: color-mix(in oklch, #5B83FF 60%, #111C36); } }
 
 /* --- root of trust page --- */
 .rot-hero { padding: calc(var(--nav-h) + clamp(40px, 6vw, 88px)) 0 clamp(40px, 6vw, 80px); border-bottom: 1px solid var(--line); }
@@ -860,6 +885,7 @@ p { text-wrap: pretty; }
 
 .chain { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(32px, 5vw, 56px); align-items: start; }
 .chain-art { position: sticky; top: calc(var(--nav-h) + 24px); }
+.chain-art .art { max-height: calc(100svh - var(--nav-h) - 48px); width: auto; max-width: 100%; margin-inline: auto; }
 .chain-steps { list-style: none; margin: 0; padding: 12vh 0 18vh; display: grid; gap: 28vh; }
 .chain-steps li { position: relative; padding-left: 28px; opacity: .45; transition: opacity .5s var(--ease-out); }
 .chain-steps li::before { content: ""; position: absolute; left: 0; top: .5em; width: 12px; height: 12px; border: 2px solid var(--line-strong); transform: rotate(45deg); transition: background-color .4s, border-color .4s; }
@@ -936,6 +962,42 @@ p { text-wrap: pretty; }
 .industries p { color: var(--fg-2); font-size: var(--step--1); line-height: 1.65; }
 @media (max-width: 1080px) { .industries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .industries { grid-template-columns: 1fr; } }
+
+/* industry scenes */
+.ind-art { height: 112px; margin: -4px 0 6px; }
+.ia { width: 100%; height: 100%; overflow: visible; }
+.ia-s { fill: none; stroke: var(--accent-text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ia-thick { stroke-width: 5; }
+.ia-f { fill: var(--accent-wash); }
+.ia-f.ia-s { fill: var(--accent-wash); }
+.ia-a { fill: var(--accent); }
+.ia-g { fill: none; stroke: var(--line-strong); stroke-width: 1.3; stroke-dasharray: 3 4; }
+.ia-chip { fill: #111C36; stroke: var(--accent); stroke-width: 1.6; }
+.ia-led { fill: var(--line-strong); }
+.ia-node { fill: var(--accent); }
+.ia-packet { stroke: var(--signal); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 6 90; stroke-dashoffset: 6; opacity: 0; }
+.in-view .ia-orbit { animation: ia-orbit 9s ease-in-out infinite; }
+@keyframes ia-orbit { 0%, 100% { transform: translate(-18px, 6px); } 50% { transform: translate(18px, 2px); } }
+.in-view .ia-pulse { animation: ia-pulse 2.2s ease-out infinite; }
+@keyframes ia-pulse { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+.in-view .ia-glow { animation: ia-glow 3s ease-in-out infinite; }
+@keyframes ia-glow { 50% { fill: color-mix(in oklch, var(--accent) 22%, transparent); } }
+.in-view .ia-drift { animation: ia-drift 4s ease-in-out infinite; }
+@keyframes ia-drift { 50% { transform: translateY(-4px); } }
+.in-view .ia-led { animation: ia-led 1.4s steps(1) infinite; animation-delay: calc(var(--k) * 230ms); }
+@keyframes ia-led { 0% { fill: var(--signal); } 50% { fill: var(--line-strong); } }
+.in-view .ia-belt { animation: ia-belt 3.2s linear infinite; }
+@keyframes ia-belt { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+.in-view .ia-arm { animation: ia-arm 3.2s ease-in-out infinite; }
+@keyframes ia-arm { 50% { transform: rotate(-10deg); } }
+.in-view .ia-fore { animation: ia-fore 3.2s ease-in-out infinite; }
+@keyframes ia-fore { 50% { transform: rotate(16deg); } }
+.in-view .ia-packet { animation: ia-packet 2.4s ease-in infinite; animation-delay: calc(var(--k) * 400ms); }
+@keyframes ia-packet { 0% { opacity: 1; stroke-dashoffset: 6; } 70% { opacity: 1; stroke-dashoffset: -80; } 71%, 100% { opacity: 0; } }
+.in-view .ia-node { animation: ia-node 2s ease-in-out infinite; animation-delay: calc(var(--k) * 250ms); }
+@keyframes ia-node { 50% { fill: var(--signal); } }
+.in-view .ia-eyes { animation: ia-blink 4s steps(1) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ia-blink { 0%, 92% { transform: scaleY(1); } 94% { transform: scaleY(.15); } 96%, 100% { transform: scaleY(1); } }
 
 /* --- post-quantum extras --- */
 .hndl { list-style: none; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; position: relative; }
@@ -1061,6 +1123,18 @@ p { text-wrap: pretty; }
 .disciplines h3 { font-size: var(--step-1); }
 .disciplines p { color: var(--fg-2); font-size: var(--step--1); }
 
+.jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: clamp(32px, 5vw, 56px) 0 12px; }
+.job { --c: 18px; display: grid; gap: 14px; align-content: start; padding: clamp(24px, 3vw, 36px); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+.job h3 { font-size: var(--step-2); }
+.job p { color: var(--fg-2); }
+.job dl { margin: 4px 0 0; display: grid; gap: 4px; }
+.job dt { font-size: var(--step--1); color: var(--fg-3); font-weight: 700; margin-top: 8px; }
+.job dd { margin: 0; color: var(--fg); }
+.job-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.job-tags span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; font-size: var(--step--1); font-weight: 700; border: 1px solid var(--line-strong); color: var(--fg-2); }
+.job-tags .job-remote { color: var(--accent-text); border-color: var(--accent); }
+.job-remote i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); animation: status 2s ease-out infinite; }
+@media (max-width: 760px) { .jobs { grid-template-columns: 1fr; } }
 .openings { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(18px, 3vw, 40px); align-items: center; padding: clamp(24px, 4vw, 48px); border: 1px dashed var(--line-strong); }
 .openings p { color: var(--fg-2); margin-top: 6px; max-width: 56ch; }
 .openings-signal { display: flex; gap: 5px; align-items: flex-end; height: 34px; }

@@ -23,6 +23,21 @@ const disciplines: { icon: IconName; name: string; text: string }[] = [
   { icon: "boot", name: "Firmware", text: "Boot code and drivers that sit closest to the silicon." },
 ];
 
+const internships = [
+  {
+    title: "Undergraduate intern",
+    text: "Contribute to real IP development alongside senior engineers, with mentoring throughout the programme.",
+    who: "Students pursuing a bachelor's degree in electronics, computer science or a related engineering discipline.",
+    areas: "Digital design, verification and FPGA prototyping.",
+  },
+  {
+    title: "Postgraduate intern",
+    text: "Take ownership of a focused research or design problem that feeds directly into the Siliqon product roadmap.",
+    who: "Students enrolled in a master's or doctoral programme in a related discipline.",
+    areas: "Hardware security, cryptographic engines, computer architecture and number formats.",
+  },
+];
+
 export default function CareersPage() {
   return (
     <>
@@ -76,13 +91,34 @@ export default function CareersPage() {
 
       <section className="section" aria-labelledby="open-title">
         <div className="wrap">
+          <div className="section-head">
+            <h2 id="open-title" className="h2"><span className="slash" aria-hidden="true" />Open positions</h2>
+            <p className="lede">
+              Siliqon is welcoming interns who want hands-on experience in hardware security and chip design. Both programmes are
+              fully remote.
+            </p>
+          </div>
+          <div className="jobs">
+            {internships.map((j) => (
+              <article className="job" key={j.title}>
+                <div className="job-tags">
+                  <span>Internship</span>
+                  <span className="job-remote"><i aria-hidden="true" />Remote</span>
+                </div>
+                <h3>{j.title}</h3>
+                <p>{j.text}</p>
+                <dl>
+                  <dt>Eligibility</dt><dd>{j.who}</dd>
+                  <dt>Focus areas</dt><dd>{j.areas}</dd>
+                </dl>
+              </article>
+            ))}
+          </div>
           <div className="openings">
             <div className="openings-signal" aria-hidden="true"><i /><i /><i /></div>
             <div>
-              <h2 id="open-title" className="h3">Open positions</h2>
-              <p>
-                There are no openings at the moment. New roles will be published on this page as the team grows.
-              </p>
+              <h3 className="h3">How to apply</h3>
+              <p>Application details will be published on this page shortly. Full-time roles will follow as the team grows.</p>
             </div>
             <Link className="btn btn-ghost" href="/about/">Meet the team</Link>
           </div>

@@ -1,3 +1,5 @@
+import { ICON_PATHS, type IconName } from "./Icons";
+
 /* Isometric product illustrations, drawn in code on the same 30° grid as the logo.
    Vector + CSS variables, so they adapt to light and dark themes. Styles in globals.css (.art-*). */
 
@@ -191,55 +193,80 @@ export function PqcArt({ className = "" }: { className?: string }) {
 
 export const CHAIN = ["Hardware root of trust", "Boot ROM", "Bootloader", "Firmware", "Operating system", "Applications"];
 
-/** Chain of trust: each layer is verified by the one beneath it, anchored in the hardware root of trust.
-    `active` (0–6) lights layers up to that index for scroll-driven use; without it the chain verifies itself on a loop. */
+const CHAIN_INFO: { role: string; icon: IconName }[] = [
+  { role: "Keys, identity and the first check", icon: "shield" },
+  { role: "Immutable first-stage code", icon: "lock" },
+  { role: "Loads and authenticates the next stage", icon: "boot" },
+  { role: "Device services and drivers", icon: "chip" },
+  { role: "Kernel and system services", icon: "layers" },
+  { role: "Your product's workloads", icon: "cube" },
+];
+
+/** Chain of trust as a stepped tower: a chip-like root of trust at the base, each layer above verified by the one beneath.
+    `active` (1–6) lights layers up to that index for scroll-driven use; without it the chain verifies itself on a loop. */
 export function RotArt({ active, className = "" }: { active?: number; className?: string }) {
-  const { P, box, seg } = iso(25, 196, 300);
-  const zBase1 = 0.85;
-  const layerZ = (i: number) => zBase1 + 1.32 * i; // i = 1..5 for software layers
-  const top = layerZ(5) + 0.3;
-  const labelX = 372;
+  const W = 520, cx = 260;
+  const hRot = 92, h = 60, gap = 26, bottom = 548;
+  const widths = [470, 404, 380, 356, 332, 308];
+  const ys: number[] = [];
+  let y = bottom - hRot;
+  ys.push(y);
+  for (let i = 1; i < 6; i++) { y -= gap + h; ys.push(y); }
   const mode = active === undefined ? "rot-auto" : "rot-driven";
+  const on = (i: number) => active === undefined || active > i;
+  const chamfer = (x: number, yy: number, w: number, hh: number, c = 10) =>
+    `${x + c * 1.732},${yy} ${x + w},${yy} ${x + w},${yy + hh - c} ${x + w - c * 1.732},${yy + hh} ${x},${yy + hh} ${x},${yy + c}`;
   return (
-    <svg viewBox="0 0 560 440" className={`art rot-art ${mode} ${className}`} role="img"
+    <svg viewBox={`0 0 ${W} 560`} className={`art rot-art ${mode} ${className}`} role="img"
       aria-label="Illustration of a verified start-up sequence: boot ROM, bootloader, firmware, operating system and applications, each checked in turn from a hardware root of trust.">
       <defs>
         <radialGradient id="rot-glow"><stop offset="0" className="art-glow-0" /><stop offset="1" className="art-glow-1" /></radialGradient>
+        <linearGradient id="rot-beam-g" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" className="rot-beam-0" /><stop offset="1" className="rot-beam-1" />
+        </linearGradient>
       </defs>
-      <ellipse cx={P(0, 0, 3)[0]} cy={P(0, 0, 3)[1]} rx="250" ry="210" fill="url(#rot-glow)" />
-      {/* silicon base with the security core */}
-      <g className={`rot-layer rot-base ${active === undefined || active >= 1 ? "on" : ""}`} style={{ ["--i" as string]: 0 }}>
-        <Box b={box(-3.4, -3.4, 3.4, 3.4, 0, zBase1)} cls={["art-chip", "art-chip-l", "art-chip-r"]} edge="art-edge" />
-        <polygon points={box(-1.15, -1.15, 1.15, 1.15, zBase1, zBase1).top} className="rot-core" />
-        <polygon points={box(-1.6, -1.6, 1.6, 1.6, zBase1, zBase1).top} className="rot-ring" />
-      </g>
-      {/* verification beam */}
-      <line {...seg([0, 0, zBase1], [0, 0, top])} className="rot-beam" />
+      <ellipse cx={cx} cy={bottom - 60} rx="300" ry="130" fill="url(#rot-glow)" />
+      {/* verification links between layers */}
       {[1, 2, 3, 4, 5].map((i) => {
-        const z = layerZ(i);
-        const b = box(-3, -3, 3, 3, z, z + 0.3);
-        const on = active === undefined || active > i;
+        const y1 = ys[i - 1], y0 = ys[i] + h;
         return (
-          <g key={i} className={`rot-layer ${on ? "on" : ""}`} style={{ ["--i" as string]: i }}>
-            <polygon points={b.right} className="rot-side" />
-            <polygon points={b.left} className="rot-side" />
-            <polygon points={b.top} className="rot-top" />
+          <g key={`l${i}`} className={`rot-link ${on(i) ? "on" : ""}`} style={{ ["--i" as string]: i }}>
+            <line x1={cx} y1={y1 - 2} x2={cx} y2={y0 + 6} />
+            <path d={`M${cx - 6} ${y0 + 12} L${cx} ${y0 + 5} L${cx + 6} ${y0 + 12}`} />
           </g>
         );
       })}
-      {/* labels with verification marks */}
-      {CHAIN.map((name, i) => {
-        const z = i === 0 ? zBase1 * 0.5 : layerZ(i) + 0.15;
-        const [x0, y0] = P(i === 0 ? 3.4 : 3, i === 0 ? -3.4 : -3, z);
-        const on = active === undefined || active > i;
+      {/* hardware root of trust: the chip at the base */}
+      {(() => {
+        const w = widths[0], x = cx - w / 2, yy = ys[0];
+        const pins = Array.from({ length: 9 }, (_, k) => x + 40 + k * ((w - 80) / 8));
         return (
-          <g key={name} className={`rot-label ${on ? "on" : ""}`} style={{ ["--i" as string]: i }}>
-            <line x1={x0 + 4} y1={y0} x2={labelX - 14} y2={y0} className="rot-leader" />
-            <g transform={`translate(${labelX - 4} ${y0})`} className="rot-check">
-              <circle r="7" />
-              <path d="M-3 0l2 2 4-4" />
+          <g className={`rot-layer rot-base ${on(0) ? "on" : ""}`} style={{ ["--i" as string]: 0 }}>
+            {pins.map((px) => <rect key={px} x={px - 4} y={yy + hRot} width="8" height="7" className="rot-pin" />)}
+            <polygon points={chamfer(x, yy, w, hRot, 14)} className="rot-chip" />
+            <polygon points={chamfer(x + 22, yy + 22, 48, 48, 7)} className="rot-core" />
+            <path d={ICON_PATHS.shield} transform={`translate(${x + 34} ${yy + 34}) scale(1)`} className="rot-core-icon" />
+            <text x={x + 90} y={yy + 40} className="rot-name rot-name-inv">{CHAIN[0]}</text>
+            <text x={x + 90} y={yy + 62} className="rot-role rot-role-inv">{CHAIN_INFO[0].role}</text>
+            <g transform={`translate(${x + w - 36} ${yy + hRot / 2})`} className="rot-check">
+              <circle r="11" /><path d="M-5 0l3.5 3.5 6.5-7" />
             </g>
-            <text x={labelX + 10} y={y0} dominantBaseline="central" className="rot-text">{name}</text>
+          </g>
+        );
+      })()}
+      {/* software layers */}
+      {[1, 2, 3, 4, 5].map((i) => {
+        const w = widths[i], x = cx - w / 2, yy = ys[i];
+        return (
+          <g key={i} className={`rot-layer ${on(i) ? "on" : ""}`} style={{ ["--i" as string]: i }}>
+            <polygon points={chamfer(x, yy, w, h)} className="rot-card" />
+            <polygon points={chamfer(x + 14, yy + 13, 34, 34, 5)} className="rot-icon-bg" />
+            <path d={ICON_PATHS[CHAIN_INFO[i].icon]} transform={`translate(${x + 19} ${yy + 18}) scale(1)`} className="rot-icon" />
+            <text x={x + 62} y={yy + 27} className="rot-name">{CHAIN[i]}</text>
+            <text x={x + 62} y={yy + 46} className="rot-role">{CHAIN_INFO[i].role}</text>
+            <g transform={`translate(${x + w - 28} ${yy + h / 2})`} className="rot-check">
+              <circle r="10" /><path d="M-4.5 0l3 3 6-6" />
+            </g>
           </g>
         );
       })}

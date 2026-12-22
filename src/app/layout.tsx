@@ -7,6 +7,7 @@ import "./color-fallback.css";
 import { Nav } from "@/components/Nav";
 import { Backdrop } from "@/components/Backdrop";
 import { ScrollFx } from "@/components/ScrollFx";
+import { TextFit } from "@/components/TextFit";
 import { Footer } from "@/components/Footer";
 import { themeScript } from "@/components/ThemeToggle";
 import { site } from "@/data/site";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <ScrollFx />
+        <TextFit />
       </body>
     </html>
   );

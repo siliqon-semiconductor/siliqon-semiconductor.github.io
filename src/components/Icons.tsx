@@ -36,3 +36,4 @@ export function Icon({ name, className }: { name: IconName; className?: string }
     </svg>
   );
 }
+export const ICON_PATHS = P;

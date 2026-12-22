@@ -11,7 +11,7 @@ const SELECTOR = [
   ".next-links a", ".tags", ".specimen",
   ".cap", ".bento-tile", ".model", ".flow li", ".reason", ".disciplines li", ".topic", ".region", ".industries li",
   ".hndl", ".std", ".versus", ".faq", ".openings", ".soon", ".research", ".arch", ".flagship-art", ".flagship-copy", ".pair",
-  ".rot-hero-art", ".contact-art",
+  ".rot-hero-art", ".contact-art", ".job",
 ].join(",");
 
 export function ScrollFx() {
